@@ -1,22 +1,23 @@
 # Changelog
 
-## 2.0.0 - Unreleased
+## 2.0.0 - 2026-11-15
 
-- Added draft, scheduled, active, expired, and archived announcement states, including future start dates.
-- Added public announcement headings, semantic tone presets, and accessible custom colors.
-- Added audience targeting for phpBB groups and location targeting for complete forum trees.
-- Redesigned the ACP with responsive management and editing screens, desktop and mobile previews, search and status filters, duplication, archiving, ordering, and bulk actions.
-- Kept guest dismissals in browser-local cookies, retained account-backed dismissals for registered users, and added an administrator action to show an announcement again to everyone. Existing stored dismissal records are preserved during upgrade.
-- Added a dedicated administrative permission for managing board announcements.
-- Added support for phpBB 4 while retaining phpBB 3.3 support.
+- Added drafts so you can prepare announcements before publishing, schedule them to appear at a future date, and archive announcements you want to keep for later.
+- Added optional announcement headings and preset colour schemes, with automatic text colour adjustments to keep custom backgrounds readable.
+- Added options to show announcements to selected user groups and to include subforums when choosing where announcements appear.
+- Redesigned the administration screens for easier use on phones and tablets, with search, status filters, desktop and mobile previews, announcement duplication, and actions for multiple announcements at once.
+- Added “Show again to everyone” so you can show an active announcement again to its intended audience after they have dismissed it.
+- Added a separate “Can manage board announcements” administrator permission, so you can give staff access to announcements without granting access to general board settings.
+- Registered users’ dismissed announcements remain hidden after upgrading. Guests may see previously dismissed announcements again.
+- Added support for phpBB 4. Minimum supported version is now phpBB 3.3.2.
 
 ## 1.3.1 - 2026-09-03
 
 - Fixed the announcement close button appearing above other page elements, such as menus and overlays.
-- Fixed expiration dates being saved incorrectly.
+- Fixed expiry dates being saved incorrectly.
 - Updated the ACP audience setting to work correctly with phpBB 3 and phpBB 4.
 - Improved database compatibility when upgrading and when saving descriptions containing emoji or other special characters.
-- Added validation for descriptions that are too long and invalid background colors.
+- Added validation for descriptions that are too long and invalid background colours.
 - Fixed ACP errors and incorrect success messages when two administrators edit or delete the same announcement.
 - Fixed location settings when Everywhere was selected with specific forums.
 - Fixed forum-specific announcements appearing on unrelated pages.
@@ -37,7 +38,7 @@
 
 ## 1.2.1 - 2023-07-30
 
-- Fixed a bug when using non-English in the ACP where the DatePicker would enter an expiration date that is not understood by PHP, reverted to the numerical date style as used in prior versions.
+- Fixed a bug when using non-English in the ACP where the DatePicker would enter an expiry date that is not understood by PHP, reverted to the numerical date style as used in prior versions.
 - Updated French, German, and Turkish language packs
 
 ## 1.2.0 - 2023-04-15
@@ -65,7 +66,7 @@
 
 ## 1.0.6 - 2017-05-07
 
-- Feature: added the option to set an expiration date/time for the announcement
+- Feature: added the option to set an expiry date/time for the announcement
 - Added language packs:
 	- Czech
 	- Turkish
