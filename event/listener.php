@@ -137,7 +137,7 @@ class listener implements EventSubscriberInterface
 				'BOARD_ANNOUNCEMENT_ID'			=> $data['announcement_id'],
 				'BOARD_ANNOUNCEMENT_TITLE'		=> $data['announcement_title'],
 				'BOARD_ANNOUNCEMENT_TONE'		=> $tone,
-				'S_BOARD_ANNOUNCEMENT_DISMISS'	=> (bool) $data['announcement_dismissable'],
+				'S_BOARD_ANNOUNCEMENT_DISMISS'	=> !empty($data['announcement_dismissable']) && empty($this->user->data['is_bot']),
 				'BOARD_ANNOUNCEMENT'			=> generate_text_for_display($data['announcement_text'], $data['announcement_uid'], $data['announcement_bitfield'], $data['announcement_flags']),
 				'BOARD_ANNOUNCEMENT_BGCOLOR'	=> $data['announcement_bgcolor'],
 				'BOARD_ANNOUNCEMENT_TEXTCOLOR'	=> color::contrast_color($data['announcement_bgcolor']),

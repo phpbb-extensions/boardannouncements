@@ -530,6 +530,7 @@ class announcement_test extends \phpbb_functional_test_case
 		$everyone_id = $this->create_announcement([
 			'board_announcements_users' => ext::ALL,
 			'board_announcements_description' => 'Everyone announcement',
+			'board_announcements_dismiss' => true,
 		]);
 		$members_id = $this->create_announcement([
 			'board_announcements_users' => ext::MEMBERS,
@@ -556,10 +557,22 @@ class announcement_test extends \phpbb_functional_test_case
 		self::$client->setHeader('User-Agent', 'Googlebot/2.1 (+http://www.google.com/bot.html)');
 		$crawler = self::request('GET', 'index.php');
 
-		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $everyone_id));
+		$everyone_announcement = $crawler->filter('#phpbb_announcement_' . $everyone_id);
+		self::assertCount(1, $everyone_announcement);
+		self::assertCount(0, $everyone_announcement->filter('.phpbb-announcement__dismiss-form'));
 		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $members_id));
 		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $guests_id));
 		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $bots_id));
+
+		$hash = $this->mock_link_hash('close_boardannouncement' . $everyone_id, 'Google [Bot]');
+		$crawler = self::request('POST', 'app.php/boardannouncements/close/' . $everyone_id . '?hash=' . $hash, [], false);
+		self::assert_response_status_code(403);
+		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
+		$dismissal_cookie_suffix = '_ba_' . $everyone_id;
+		foreach (self::$cookieJar->all() as $cookie)
+		{
+			self::assertNotSame($dismissal_cookie_suffix, substr($cookie->getName(), -strlen($dismissal_cookie_suffix)));
+		}
 
 		self::$client->restart();
 	}
@@ -741,18 +754,19 @@ class announcement_test extends \phpbb_functional_test_case
 	}
 
 	/**
-	 * Create a link hash for the user 'admin'
+	 * Create a link hash for a test account.
 	 *
 	 * @param string $link_name The name of the link
+	 * @param string $username Account name
 	 * @return string the hash
 	 */
-	protected function mock_link_hash($link_name)
+	protected function mock_link_hash($link_name, $username = 'admin')
 	{
 		$this->get_db();
 
 		$sql = "SELECT user_form_salt
 			FROM phpbb_users
-			WHERE username = 'admin'";
+			WHERE username = '" . $this->db->sql_escape($username) . "'";
 		$result = $this->db->sql_query($sql);
 		$user_form_salt = $this->db->sql_fetchfield('user_form_salt');
 		$this->db->sql_freeresult($result);
