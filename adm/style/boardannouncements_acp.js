@@ -332,9 +332,11 @@
 					colorPicker.value = `#${color}`;
 				}
 			};
-			colorPicker.addEventListener('input', () => {
+			const updateColorInput = () => {
 				colorInput.value = normalizeColor(colorPicker.value);
-			});
+			};
+			colorPicker.addEventListener('input', updateColorInput);
+			colorPicker.addEventListener('change', updateColorInput);
 			colorInput.addEventListener('input', updatePicker);
 			colorInput.addEventListener('blur', () => {
 				colorInput.value = normalizeColor(colorInput.value);
@@ -343,15 +345,13 @@
 		}
 
 		if (tone && customColor && colorInput && colorPicker) {
+			const colorTones = editor.dataset.colorTones.split(' ');
 			const updateCustomColor = () => {
-				const custom = tone.value === editor.dataset.customTone;
-				customColor.classList.toggle('is-disabled', !custom);
-				customColor.setAttribute('aria-disabled', custom ? 'false' : 'true');
-				colorInput.disabled = !custom;
-				colorPicker.disabled = !custom;
-				if (custom && !/^[0-9A-F]{6}$/i.test(colorInput.value)) {
-					colorInput.value = normalizeColor(colorPicker.value);
-				}
+				const enabled = colorTones.includes(tone.value);
+				customColor.classList.toggle('is-disabled', !enabled);
+				customColor.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+				colorInput.disabled = !enabled;
+				colorPicker.disabled = !enabled;
 			};
 			tone.addEventListener('change', updateCustomColor);
 			updateCustomColor();

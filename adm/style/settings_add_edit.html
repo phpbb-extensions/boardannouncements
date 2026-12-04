@@ -5,7 +5,8 @@
 {% INCLUDECSS '@phpbb_boardannouncements/boardannouncements.css' %}
 {% INCLUDECSS '@phpbb_boardannouncements/boardannouncements_acp.css' %}
 {% import '@phpbb_boardannouncements/icon_macros.html' as icons %}
-{% set custom_tone = constant('\\phpbb\\boardannouncements\\ext::TONE_CUSTOM') %}
+{% set color_tones = constant('\\phpbb\\boardannouncements\\ext::TONES_WITH_BACKGROUND_COLOR') %}
+{% set color_enabled = BOARD_ANNOUNCEMENTS_TONE in color_tones %}
 {% set draft_status = constant('\\phpbb\\boardannouncements\\ext::STATUS_DRAFT') %}
 {% set published_status = constant('\\phpbb\\boardannouncements\\ext::STATUS_PUBLISHED') %}
 {% set archived_status = constant('\\phpbb\\boardannouncements\\ext::STATUS_ARCHIVED') %}
@@ -22,7 +23,7 @@
 	<noscript><div class="ba-notice ba-notice-warning" role="alert">{{ icons.fa('exclamation-triangle', 'triangle-exclamation') }}<span>{{ lang('BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED') }}</span></div></noscript>
 	{% if ERRORS %}<div class="ba-notice ba-notice-error" role="alert">{{ icons.fa('exclamation-circle', 'circle-exclamation') }}<div><strong>{{ lang('WARNING') }}</strong><p>{{ ERRORS }}</p></div></div>{% endif %}
 
-	<form id="add_board_announcements" method="post" action="{{ U_ACTION }}" data-ba-editor data-groups-value="{{ constant('\\phpbb\\boardannouncements\\ext::GROUPS') }}" data-custom-tone="{{ custom_tone }}" data-user-lang="{{ S_USER_LANG }}">
+	<form id="add_board_announcements" method="post" action="{{ U_ACTION }}" data-ba-editor data-groups-value="{{ constant('\\phpbb\\boardannouncements\\ext::GROUPS') }}" data-color-tones="{{ color_tones|join(' ') }}" data-user-lang="{{ S_USER_LANG }}">
 		<div class="ba-editor-grid">
 			<main class="ba-editor-main">
 				<div data-ba-preview-slot aria-live="polite">{% include '@phpbb_boardannouncements/announcement_preview.html' %}</div>
@@ -66,12 +67,12 @@
 								{% for tone in constant('\\phpbb\\boardannouncements\\ext::TONES') %}<option value="{{ tone }}"{% if BOARD_ANNOUNCEMENTS_TONE == tone %} selected{% endif %}>{{ lang('BOARD_ANNOUNCEMENTS_TONE_' ~ tone|upper) }}</option>{% endfor %}
 							</select>
 						</div>
-						<div class="ba-field{% if BOARD_ANNOUNCEMENTS_TONE != custom_tone %} is-disabled{% endif %}" data-ba-custom-color aria-disabled="{{ BOARD_ANNOUNCEMENTS_TONE != custom_tone ? 'true' : 'false' }}">
+						<div class="ba-field{% if not color_enabled %} is-disabled{% endif %}" data-ba-custom-color aria-disabled="{{ not color_enabled ? 'true' : 'false' }}">
 							<label for="board_announcements_bgcolor_picker">{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR') }}</label>
 							<span class="ba-help">{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN') }}</span>
 							<div class="ba-color-control">
-								<input type="color" class="ba-color-picker" id="board_announcements_bgcolor_picker" value="{{ BOARD_ANNOUNCEMENTS_COLOR_PICKER }}" aria-label="{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER')|e('html_attr') }}"{% if BOARD_ANNOUNCEMENTS_TONE != custom_tone %} disabled{% endif %}>
-								<div class="ba-color-field"><span>#</span><input name="board_announcements_bgcolor" id="board_announcements_bgcolor" value="{{ BOARD_ANNOUNCEMENTS_BGCOLOR }}" size="6" maxlength="6" inputmode="text" autocomplete="off" spellcheck="false" aria-label="{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR_HEX')|e('html_attr') }}"{% if BOARD_ANNOUNCEMENTS_TONE != custom_tone %} disabled{% endif %}></div>
+								<input type="color" class="ba-color-picker" id="board_announcements_bgcolor_picker" value="{{ BOARD_ANNOUNCEMENTS_COLOR_PICKER }}" aria-label="{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER')|e('html_attr') }}"{% if not color_enabled %} disabled{% endif %}>
+								<div class="ba-color-field"><span>#</span><input name="board_announcements_bgcolor" id="board_announcements_bgcolor" value="{{ BOARD_ANNOUNCEMENTS_BGCOLOR }}" size="6" maxlength="6" inputmode="text" autocomplete="off" spellcheck="false" aria-label="{{ lang('BOARD_ANNOUNCEMENTS_BGCOLOR_HEX')|e('html_attr') }}"{% if not color_enabled %} disabled{% endif %}></div>
 							</div>
 						</div>
 					</div>
