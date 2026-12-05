@@ -325,6 +325,7 @@
 		const colorInput = document.getElementById('board_announcements_bgcolor');
 		const colorPicker = document.getElementById('board_announcements_bgcolor_picker');
 		const normalizeColor = (value) => String(value || '').replace(/^#/, '').trim().toUpperCase();
+		let colorWasAutoFilled = false;
 		if (colorInput && colorPicker) {
 			const updatePicker = () => {
 				const color = normalizeColor(colorInput.value);
@@ -334,10 +335,14 @@
 			};
 			const updateColorInput = () => {
 				colorInput.value = normalizeColor(colorPicker.value);
+				colorWasAutoFilled = false;
 			};
 			colorPicker.addEventListener('input', updateColorInput);
 			colorPicker.addEventListener('change', updateColorInput);
-			colorInput.addEventListener('input', updatePicker);
+			colorInput.addEventListener('input', () => {
+				colorWasAutoFilled = false;
+				updatePicker();
+			});
 			colorInput.addEventListener('blur', () => {
 				colorInput.value = normalizeColor(colorInput.value);
 			});
@@ -352,6 +357,13 @@
 				customColor.setAttribute('aria-disabled', enabled ? 'false' : 'true');
 				colorInput.disabled = !enabled;
 				colorPicker.disabled = !enabled;
+				if (tone.value === 'custom' && !colorInput.value.trim()) {
+					colorInput.value = normalizeColor(colorPicker.value);
+					colorWasAutoFilled = true;
+				} else if (tone.value === 'theme' && colorWasAutoFilled) {
+					colorInput.value = '';
+					colorWasAutoFilled = false;
+				}
 			};
 			tone.addEventListener('change', updateCustomColor);
 			updateCustomColor();
