@@ -1,7 +1,9 @@
+{% set theme_tone = announcement.BOARD_ANNOUNCEMENT_TONE == 'theme' %}
+{% set theme_color = theme_tone and announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR %}
 <section id="phpbb_announcement_{{ announcement.BOARD_ANNOUNCEMENT_ID }}"
-	class="phpbb-announcement phpbb-announcement--{{ announcement.BOARD_ANNOUNCEMENT_TONE }}"
+	class="phpbb-announcement phpbb-announcement--{{ announcement.BOARD_ANNOUNCEMENT_TONE }}{% if theme_tone %} panel{% if theme_color %} phpbb-announcement--theme-color{% endif %}{% else %} phpbb-announcement--fixed{% endif %}"
 	{% if announcement.BOARD_ANNOUNCEMENT_TITLE %}aria-labelledby="phpbb_announcement_title_{{ announcement.BOARD_ANNOUNCEMENT_ID }}"{% else %}aria-label="{{ lang('BOARD_ANNOUNCEMENT')|e('html_attr') }}"{% endif %}
-	{% if announcement.BOARD_ANNOUNCEMENT_BGCOLOR %}style="--ba-background:#{{ announcement.BOARD_ANNOUNCEMENT_BGCOLOR }};--ba-foreground:#{{ announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR }};--ba-accent:#{{ announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR }}"{% endif %}>
+	{% if theme_color %}style="background:#{{ announcement.BOARD_ANNOUNCEMENT_BGCOLOR }};color:#{{ announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR }}"{% elseif not theme_tone and announcement.BOARD_ANNOUNCEMENT_BGCOLOR %}style="--ba-background:#{{ announcement.BOARD_ANNOUNCEMENT_BGCOLOR }};--ba-foreground:#{{ announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR }};--ba-accent:#{{ announcement.BOARD_ANNOUNCEMENT_TEXTCOLOR }}"{% endif %}>
 	<div class="phpbb-announcement__body">
 		{% if announcement.BOARD_ANNOUNCEMENT_TITLE %}
 			<h2 id="phpbb_announcement_title_{{ announcement.BOARD_ANNOUNCEMENT_ID }}" class="phpbb-announcement__title">{{ announcement.BOARD_ANNOUNCEMENT_TITLE }}</h2>

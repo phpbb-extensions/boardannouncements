@@ -80,6 +80,8 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertCount(0, $crawler->filter('[data-ba-select-visible], [data-ba-clear-locations], [data-ba-location-count]'));
 		self::assertCount(0, $crawler->filter('[name="board_announcements_placement"], [name="board_announcements_cta_label"], [name="board_announcements_cta_url"]'));
 		self::assertCount(1, $crawler->filter('#board_announcements_state option[value="draft"]:selected'));
+		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="info"]:selected'));
+		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="theme"]:last-child'));
 		self::assertNotSame('', $crawler->filter('#board_announcements_start')->attr('placeholder'));
 		self::assertNotSame('', $crawler->filter('#board_announcements_expiry')->attr('placeholder'));
 		self::assertNotSame($crawler->filter('#board_announcements_start')->attr('placeholder'), $crawler->filter('#board_announcements_expiry')->attr('placeholder'));
@@ -88,8 +90,8 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertSame('#e8f1fa', $crawler->filter('#board_announcements_bgcolor_picker')->attr('value'));
 		self::assertNull($crawler->filter('#board_announcements_bgcolor')->attr('pattern'));
 		self::assertCount(1, $crawler->filter('[data-ba-custom-color].is-disabled[aria-disabled="true"]'));
-		self::assertCount(1, $crawler->filter('#board_announcements_bgcolor_picker[disabled]'));
-		self::assertCount(1, $crawler->filter('#board_announcements_bgcolor[disabled]'));
+		self::assertCount(2, $crawler->filter('#board_announcements_bgcolor_picker[disabled], #board_announcements_bgcolor[disabled]'));
+		self::assertSame('', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
 		self::assertCount(1, $crawler->filter('input[name="disable_bbcode"]'));
 		self::assertCount(1, $crawler->filter('input[name="disable_smilies"]'));
 		self::assertCount(1, $crawler->filter('input[name="disable_magic_url"]'));
@@ -104,6 +106,8 @@ class announcement_test extends \phpbb_functional_test_case
 		$preview_values['board_announcements_title'] = 'AJAX preview title';
 		$preview_values['board_announcements_text'] = '[b]AJAX preview text[/b]';
 		$preview_values['board_announcements_dismiss'] = 0;
+		$preview_values['board_announcements_tone'] = ext::TONE_THEME;
+		$preview_values['board_announcements_bgcolor'] = '142337';
 		self::$client->setServerParameter('HTTP_X_REQUESTED_WITH', 'XMLHttpRequest');
 		self::$client->request('POST', $form->getUri(), $preview_values);
 		$preview_response = json_decode(self::get_content(), true);
@@ -112,6 +116,9 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertTrue($preview_response['success']);
 		self::assertStringContainsString('AJAX preview title', $preview_response['preview_html']);
 		self::assertStringContainsString('AJAX preview text', $preview_response['preview_html']);
+		self::assertStringContainsString('phpbb-announcement--theme panel phpbb-announcement--theme-color', $preview_response['preview_html']);
+		self::assertStringContainsString('style="background:#142337;color:#ffffff"', $preview_response['preview_html']);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_PREVIEW_THEME', $preview_response['preview_html']);
 		self::assertStringContainsString('data-ba-preview-dismiss hidden', $preview_response['preview_html']);
 		self::assertStringContainsString('type="button"', $preview_response['preview_html']);
 
@@ -523,6 +530,7 @@ class announcement_test extends \phpbb_functional_test_case
 		$everyone_id = $this->create_announcement([
 			'board_announcements_users' => ext::ALL,
 			'board_announcements_description' => 'Everyone announcement',
+			'board_announcements_dismiss' => true,
 		]);
 		$members_id = $this->create_announcement([
 			'board_announcements_users' => ext::MEMBERS,
@@ -550,10 +558,22 @@ class announcement_test extends \phpbb_functional_test_case
 		$crawler = self::request('GET', 'index.php');
 		self::$client->setServerParameters([]);
 
-		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $everyone_id));
+		$everyone_announcement = $crawler->filter('#phpbb_announcement_' . $everyone_id);
+		self::assertCount(1, $everyone_announcement);
+		self::assertCount(0, $everyone_announcement->filter('.phpbb-announcement__dismiss-form'));
 		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $members_id));
 		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $guests_id));
 		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $bots_id));
+
+		$hash = $this->mock_link_hash('close_boardannouncement' . $everyone_id, 'Google [Bot]');
+		$crawler = self::request('POST', 'app.php/boardannouncements/close/' . $everyone_id . '?hash=' . $hash, [], false);
+		self::assert_response_status_code(403);
+		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
+		$dismissal_cookie_suffix = '_ba_' . $everyone_id;
+		foreach (self::$cookieJar->all() as $cookie)
+		{
+			self::assertNotSame($dismissal_cookie_suffix, substr($cookie->getName(), -strlen($dismissal_cookie_suffix)));
+		}
 
 		self::$client->restart();
 	}
@@ -617,6 +637,56 @@ class announcement_test extends \phpbb_functional_test_case
 			strip_tags($this->lang('BOARD_ANNOUNCEMENTS_CREATED_LOG', 'Hello 👋 Nurse! How A…')),
 			$crawler->text()
 		);
+	}
+
+	public function test_board_style_background_override()
+	{
+		$this->login();
+		$this->admin_login();
+		$crawler = self::request('GET', $this->get_acp_page());
+		$form = $crawler->filter('#board_announcement_settings')->form();
+		self::submit($form, ['board_announcements_enable_all' => true]);
+
+		$id = $this->create_announcement([
+			'board_announcements_tone' => ext::TONE_CUSTOM,
+			'board_announcements_bgcolor' => '329a62',
+			'board_announcements_dismiss' => true,
+		]);
+		$info_id = $this->create_announcement([]);
+
+		$crawler = self::request('GET', $this->get_acp_page('add', $id));
+		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="custom"]:selected'));
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$form->setValues(['board_announcements_tone' => ext::TONE_THEME]);
+		$crawler = self::submit($form);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_UPDATED', $crawler->text());
+
+		$crawler = self::request('GET', $this->get_acp_page('add', $id));
+		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="theme"]:selected'));
+		self::assertSame('329a62', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
+		self::assertSame('background:#329a62;color:#000000', $crawler->filter('#ba-preview .phpbb-announcement--theme-color.panel')->attr('style'));
+
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => 'xyzxyz']);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID', $crawler->text());
+
+		$crawler = self::request('GET', 'index.php');
+		$announcement = $crawler->filter('#phpbb_announcement_' . $id . '.phpbb-announcement--theme.panel');
+		self::assertCount(1, $announcement);
+		self::assertSame('background:#329a62;color:#000000', $announcement->attr('style'));
+		self::assertCount(1, $announcement->filter('button.phpbb-announcement__dismiss[type="submit"]'));
+		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $info_id . '.phpbb-announcement--info.phpbb-announcement--fixed:not(.panel)'));
+
+		$crawler = self::request('GET', $this->get_acp_page('add', $id));
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => '']);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_UPDATED', $crawler->text());
+
+		$crawler = self::request('GET', $this->get_acp_page('add', $id));
+		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="theme"]:selected'));
+		self::assertSame('', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
+		$crawler = self::request('GET', 'index.php');
+		self::assertNull($crawler->filter('#phpbb_announcement_' . $id . '.phpbb-announcement--theme.panel')->attr('style'));
 	}
 
 	/**
@@ -685,18 +755,19 @@ class announcement_test extends \phpbb_functional_test_case
 	}
 
 	/**
-	 * Create a link hash for the user 'admin'
+	 * Create a link hash for a test account.
 	 *
 	 * @param string $link_name The name of the link
+	 * @param string $username Account name
 	 * @return string the hash
 	 */
-	protected function mock_link_hash($link_name)
+	protected function mock_link_hash($link_name, $username = 'admin')
 	{
 		$this->get_db();
 
 		$sql = "SELECT user_form_salt
 			FROM phpbb_users
-			WHERE username = 'admin'";
+			WHERE username = '" . $this->db->sql_escape($username) . "'";
 		$result = $this->db->sql_query($sql);
 		$user_form_salt = $this->db->sql_fetchfield('user_form_salt');
 		$this->db->sql_freeresult($result);

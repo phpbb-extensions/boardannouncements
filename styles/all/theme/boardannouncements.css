@@ -1,12 +1,15 @@
 .phpbb-announcement {
-	--ba-background: #e8f1fa;
-	--ba-foreground: #16324f;
-	--ba-accent: #2f6fab;
 	box-sizing: border-box;
 	position: relative;
 	margin: 12px 0;
 	padding-block: 14px;
 	padding-inline: 16px 52px;
+}
+
+.phpbb-announcement--fixed {
+	--ba-background: #e8f1fa;
+	--ba-foreground: #16324f;
+	--ba-accent: #2f6fab;
 	border: 1px solid var(--ba-accent);
 	border-color: color-mix(in srgb, var(--ba-accent) 45%, transparent);
 	border-inline-start: 4px solid var(--ba-accent);
@@ -41,23 +44,34 @@
 	--ba-accent: #bd3434;
 }
 
-.phpbb-announcement--custom {
-	background: var(--ba-background);
-	color: var(--ba-foreground);
+.phpbb-announcement__title,
+.phpbb-announcement__message {
+	overflow-wrap: anywhere;
 }
 
-.phpbb-announcement__title {
+.phpbb-announcement--fixed .phpbb-announcement__title {
 	margin: 0 0 4px;
 	color: inherit;
 	font-family: inherit;
 	font-size: 1.15em;
 	font-weight: 700;
 	line-height: 1.35;
-	overflow-wrap: anywhere;
 }
 
-.phpbb-announcement__message {
-	overflow-wrap: anywhere;
+.phpbb-announcement--theme .phpbb-announcement__message {
+	font-size: 1.2em;
+	line-height: 1.4;
+}
+
+.phpbb-announcement--theme-color .phpbb-announcement__title,
+.phpbb-announcement--theme-color .phpbb-announcement__message a {
+	color: inherit;
+}
+
+.phpbb-announcement--theme-color .phpbb-announcement__message a {
+	background-color: transparent;
+	border-bottom-color: transparent;
+	text-decoration: underline;
 }
 
 .phpbb-announcement__message > :first-child {
@@ -102,12 +116,15 @@
 
 .phpbb-announcement__dismiss:hover {
 	opacity: 1;
-	background: rgb(0 0 0 / 8%);
+}
+
+.phpbb-announcement--fixed .phpbb-announcement__dismiss:hover {
+	background: rgba(0, 0, 0, .08);
 }
 
 .phpbb-announcement__dismiss:focus-visible {
 	opacity: 1;
-	outline: 3px solid var(--ba-accent);
+	outline: 3px solid var(--ba-accent, currentColor);
 	outline-offset: 1px;
 }
 
