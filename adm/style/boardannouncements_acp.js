@@ -325,6 +325,7 @@
 		const colorInput = document.getElementById('board_announcements_bgcolor');
 		const colorPicker = document.getElementById('board_announcements_bgcolor_picker');
 		const normalizeColor = (value) => String(value || '').replace(/^#/, '').trim().toUpperCase();
+		let colorWasAutoFilled = false;
 		if (colorInput && colorPicker) {
 			const updatePicker = () => {
 				const color = normalizeColor(colorInput.value);
@@ -332,10 +333,16 @@
 					colorPicker.value = `#${color}`;
 				}
 			};
-			colorPicker.addEventListener('input', () => {
+			const updateColorInput = () => {
 				colorInput.value = normalizeColor(colorPicker.value);
+				colorWasAutoFilled = false;
+			};
+			colorPicker.addEventListener('input', updateColorInput);
+			colorPicker.addEventListener('change', updateColorInput);
+			colorInput.addEventListener('input', () => {
+				colorWasAutoFilled = false;
+				updatePicker();
 			});
-			colorInput.addEventListener('input', updatePicker);
 			colorInput.addEventListener('blur', () => {
 				colorInput.value = normalizeColor(colorInput.value);
 			});
@@ -343,14 +350,19 @@
 		}
 
 		if (tone && customColor && colorInput && colorPicker) {
+			const colorTones = editor.dataset.colorTones.split(' ');
 			const updateCustomColor = () => {
-				const custom = tone.value === editor.dataset.customTone;
-				customColor.classList.toggle('is-disabled', !custom);
-				customColor.setAttribute('aria-disabled', custom ? 'false' : 'true');
-				colorInput.disabled = !custom;
-				colorPicker.disabled = !custom;
-				if (custom && !/^[0-9A-F]{6}$/i.test(colorInput.value)) {
+				const enabled = colorTones.includes(tone.value);
+				customColor.classList.toggle('is-disabled', !enabled);
+				customColor.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+				colorInput.disabled = !enabled;
+				colorPicker.disabled = !enabled;
+				if (tone.value === 'custom' && !colorInput.value.trim()) {
 					colorInput.value = normalizeColor(colorPicker.value);
+					colorWasAutoFilled = true;
+				} else if (tone.value === 'theme' && colorWasAutoFilled) {
+					colorInput.value = '';
+					colorWasAutoFilled = false;
 				}
 			};
 			tone.addEventListener('change', updateCustomColor);

@@ -46,6 +46,11 @@ class ext extends \phpbb\extension\base
 	public const TONE_WARNING = 'warning';
 	public const TONE_CRITICAL = 'critical';
 	public const TONE_CUSTOM = 'custom';
+	public const TONE_THEME = 'theme';
+	public const TONES_WITH_BACKGROUND_COLOR = [
+		self::TONE_THEME,
+		self::TONE_CUSTOM,
+	];
 	public const TONES = [
 		self::TONE_NEUTRAL,
 		self::TONE_INFO,
@@ -53,6 +58,7 @@ class ext extends \phpbb\extension\base
 		self::TONE_WARNING,
 		self::TONE_CRITICAL,
 		self::TONE_CUSTOM,
+		self::TONE_THEME,
 	];
 	public const DATE_FORMAT = 'Y-m-d H:i';
 
