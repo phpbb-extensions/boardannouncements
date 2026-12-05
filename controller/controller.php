@@ -63,6 +63,11 @@ class controller
 	*/
 	public function close_announcement($id)
 	{
+		if (!empty($this->user->data['is_bot']))
+		{
+			throw new http_exception(403, 'NO_AUTH_OPERATION');
+		}
+
 		// Get the announcements data
 		$announcement = $this->manager->get_announcement($id);
 

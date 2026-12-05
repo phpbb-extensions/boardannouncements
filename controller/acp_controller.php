@@ -260,7 +260,7 @@ class acp_controller
 			}
 			$data = array_replace($data, $stored_data);
 		}
-		if ($data['announcement_bgcolor'] !== '')
+		if ($data['announcement_bgcolor'] !== '' && $data['announcement_tone'] !== ext::TONE_THEME)
 		{
 			$data['announcement_tone'] = ext::TONE_CUSTOM;
 		}
@@ -283,8 +283,8 @@ class acp_controller
 			$data['announcement_text'] = $this->request->variable('board_announcements_text', '', true);
 			$data['announcement_description'] = $this->request->variable('board_announcements_description', '', true);
 			$data['announcement_title'] = $this->request->variable('board_announcements_title', '', true);
-			$data['announcement_tone'] = $this->request->variable('board_announcements_tone', ext::TONE_INFO);
-			$data['announcement_bgcolor'] = $data['announcement_tone'] === ext::TONE_CUSTOM
+			$data['announcement_tone'] = $this->request->variable('board_announcements_tone', $data['announcement_tone']);
+			$data['announcement_bgcolor'] = in_array($data['announcement_tone'], ext::TONES_WITH_BACKGROUND_COLOR, true)
 				? ltrim(trim($this->request->variable('board_announcements_bgcolor', '', true)), '#')
 				: '';
 			$data['announcement_state'] = $this->request->variable('board_announcements_state', ext::STATUS_DRAFT);
@@ -510,7 +510,7 @@ class acp_controller
 			$tone = ext::TONE_INFO;
 		}
 
-		$bgcolor = $tone === ext::TONE_CUSTOM
+		$bgcolor = in_array($tone, ext::TONES_WITH_BACKGROUND_COLOR, true)
 			? ltrim(trim($this->request->variable('board_announcements_bgcolor', '', true)), '#')
 			: '';
 		if ($bgcolor !== '' && !preg_match('/\A[0-9a-f]{6}\z/i', $bgcolor))

@@ -1145,6 +1145,10 @@ class acp_controller_test extends \phpbb_test_case
 		return [
 			[ext::TONE_CUSTOM, '#ABCDEF', true, ext::TONE_CUSTOM, 'ABCDEF'],
 			[ext::TONE_CUSTOM, 'not-a-color', false, ext::TONE_CUSTOM, ''],
+			[ext::TONE_THEME, '#ABCDEF', true, ext::TONE_THEME, 'ABCDEF'],
+			[ext::TONE_THEME, 'not-a-color', true, ext::TONE_THEME, ''],
+			[ext::TONE_INFO, '#ABCDEF', true, ext::TONE_INFO, ''],
+			[null, '', true, ext::TONE_INFO, ''],
 			['invalid', 'not-a-color', true, ext::TONE_INFO, ''],
 		];
 	}
@@ -1161,12 +1165,15 @@ class acp_controller_test extends \phpbb_test_case
 			'board_announcements_text' => '[b]Preview text[/b]',
 			'board_announcements_title' => 'Preview title',
 			'board_announcements_dismiss' => $dismissable,
-			'board_announcements_tone' => $tone,
 			'board_announcements_bgcolor' => $bgcolor,
 			'disable_bbcode' => false,
 			'disable_magic_url' => false,
 			'disable_smilies' => false,
 		];
+		if ($tone !== null)
+		{
+			$values['board_announcements_tone'] = $tone;
+		}
 		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) use ($values) {
 			return array_key_exists($name, $values) ? $values[$name] : $default;
 		});
