@@ -300,6 +300,7 @@ label.ba-filter-field {
 
 .ba-table th {
 	background: #f3f6f9;
+	border: 0;
 	border-bottom: 1px solid var(--ba-admin-border);
 	color: #4d6072;
 	font-size: 10px;
@@ -526,13 +527,19 @@ label.ba-filter-field {
 .ba-segmented-control label {
 	cursor: pointer;
 	margin: 0;
+	position: relative;
 }
 
-.ba-segmented-control input {
-	height: 1px;
+html .ba-acp .ba-segmented-control > label > input[type="radio"] {
+	block-size: 1px;
+	border: 0;
+	clip-path: inset(50%);
+	/* Keep the focusable radio out of the layout when the ACP sizes inputs. */
+	inline-size: 1px !important;
+	margin: 0;
 	opacity: 0;
+	padding: 0;
 	position: absolute;
-	width: 1px;
 }
 
 .ba-segmented-control span {
@@ -541,6 +548,7 @@ label.ba-filter-field {
 	display: block;
 	font-size: 11px;
 	font-weight: 600;
+	line-height: 1.45;
 	min-width: 56px;
 	padding: 6px 9px;
 	text-align: center;
