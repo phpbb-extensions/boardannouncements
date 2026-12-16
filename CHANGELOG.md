@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 - 2026-12-16
+
+- Added a “Use board style” option so announcements follow each reader’s board style, with an optional custom background colour and automatic text contrast.
+- Fixed the Custom colour option so it fills in the background colour from the picker when the field is empty.
+- Removed the width limit on the administration screens and corrected the styling of table headers and option buttons.
+- Restored the restriction that prevents bots recognised by phpBB from dismissing announcements.
+
 ## 2.0.0 - 2026-11-15
 
 - Added drafts so you can prepare announcements before publishing, schedule them to appear at a future date, and archive announcements you want to keep for later.
