@@ -763,6 +763,8 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	protected function mock_link_hash($link_name, $username = 'admin')
 	{
+		global $user;
+
 		$this->get_db();
 
 		$sql = "SELECT user_form_salt
@@ -772,6 +774,16 @@ class announcement_test extends \phpbb_functional_test_case
 		$user_form_salt = $this->db->sql_fetchfield('user_form_salt');
 		$this->db->sql_freeresult($result);
 
-		return substr(sha1($user_form_salt . $link_name), 0, 8);
+		$original_user = $user;
+		$user = new \stdClass();
+		$user->data = ['user_form_salt' => $user_form_salt];
+		try
+		{
+			return generate_link_hash($link_name);
+		}
+		finally
+		{
+			$user = $original_user;
+		}
 	}
 }
