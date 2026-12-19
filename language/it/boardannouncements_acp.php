@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Impostazioni annunci',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Qui è possibile gestire e creare un annuncio che sarà mostrato in ogni pagina del forum.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Descrizione',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La descrizione è troppo lunga. Alcuni caratteri speciali richiedono spazio di archiviazione aggiuntivo.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Una breve descrizione di questo annuncio. Questo sarà visibile solo qui nell’ACP per aiutare a identificare questo annuncio.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La descrizione è troppo lunga. Alcuni caratteri speciali richiedono spazio di archiviazione aggiuntivo.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Chi può vedere quest’annuncio',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Permetti agli utenti di chiudere quest’annuncio',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Tutti',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Colore di sfondo annuncio',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Scegli un colore o inserisci un codice esadecimale di sei caratteri. Se selezioni «Usa lo stile del forum», cancella il codice per usare il colore di sfondo del forum.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Selettore colore di sfondo',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Codice esadecimale del colore di sfondo',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Il colore di sfondo deve essere un codice colore esadecimale di sei caratteri.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Scegli un colore di sfondo per l\'opzione Colore personalizzato oppure inserisci un codice esadecimale di sei caratteri.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Data di scadenza annuncio',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Imposta la data in cui scadrà l’annuncio. Per non avere una scadenza, lasciare questo campo in bianco.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Non ci sono annunci del forum da visualizzare',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Crea annuncio',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Modifica annuncio',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Componi il messaggio, scegli il suo pubblico e controlla quando verrà visualizzato.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Contenuto',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'L\'intestazione dell\'annuncio deve contenere al massimo 255 caratteri.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Aspetto',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Tonalità di colore',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Scegli una combinazione di colori preimpostata o seleziona Colore personalizzato per sceglierne uno tuo.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Usa lo stile del forum di ogni utente, scegli una combinazione di colori preimpostata o imposta un colore personalizzato.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Usa lo stile del forum',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Questa anteprima usa lo stile del pannello di amministrazione. L’annuncio pubblico viene mostrato con lo stile del forum usato da ogni lettore.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutro',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informazioni',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Successo',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Elimina definitivamente',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Larghezza mobile',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript deve essere abilitato per l’anteprima e tutte le funzionalità dell’editor.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'L’annuncio del consiglio è stato cancellato',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Impossibile eliminare l’annuncio del consiglio',
 

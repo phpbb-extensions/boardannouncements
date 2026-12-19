@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> '论坛公告设定',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> '在这里，您可以建立并管理论坛公告，它将会显示在论坛的每个页面。',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> '描述',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> '描述过长。某些特殊字符需要额外的存储空间。',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> '一个简短的公告描述。只显示在 ACP，用于标识此公告。',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> '描述过长。某些特殊字符需要额外的存储空间。',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> '允许查看公告的用户',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> '允许用户关闭这条论坛公告',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> '所有用户',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> '论坛公告背景颜色',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> '选择颜色或输入六位十六进制代码。选择“使用论坛风格”时，清空代码即可使用论坛的背景颜色。',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> '背景颜色选择器',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> '背景颜色十六进制代码',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> '背景颜色必须是六位十六进制颜色代码。',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> '为自定义颜色选项选择背景颜色，或输入六字符的十六进制代码。',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> '论坛公告到期日期',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> '设置论坛公告自动过期失效的日期。留空将长期有效。',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> '没有论坛公告可显示',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> '创建论坛公告',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> '编辑公告',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> '撰写消息、选择受众并控制消息的显示时间。',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> '内容',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> '公告标题不得超过 255 个字符。',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> '外貌',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> '色调',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> '选择预设的配色方案，或选择自定义颜色来选择您自己的配色方案。',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> '使用每位用户的论坛风格，选择预设配色方案，或指定自定义颜色。',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> '使用论坛风格',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> '此预览使用管理控制面板的风格。公开公告将按每位读者使用的论坛风格显示。',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> '中性的',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> '信息',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> '成功',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => '永久删除',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> '移动宽度',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => '必须启用 JavaScript 才能使用预览和编辑器的完整功能。',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> '此公告已成功删除',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> '此公告无法删除',
 

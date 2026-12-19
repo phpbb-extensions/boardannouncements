@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Setări anunţuri forum',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Aici puteţi gestiona sau crea anunţuri care vor fi afişate pe fiecare pagină a forumului.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Descriere',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Descrierea este prea lungă. Unele caractere speciale necesită spațiu de stocare suplimentar.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'O scurtă descriere pentru acest anunț. Acest lucru va fi vizibil doar aici în ACP pentru a ajuta la identificarea acestui anunț.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Descrierea este prea lungă. Unele caractere speciale necesită spațiu de stocare suplimentar.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Cine poate vedea acest anunț',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Permite utilizatorilor să respingă anunţul',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Toată lumea',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Culoarea background-ului',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Alegeți o culoare sau introduceți un cod hexazecimal de șase caractere. Dacă selectați „Folosește stilul forumului”, ștergeți codul pentru a folosi culoarea de fundal a forumului.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Selector de culoare de fundal',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Cod hexazecimal de culoare de fundal',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Culoarea de fundal trebuie să fie un cod de culoare hexazecimal format din șase caractere.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Alegeți o culoare de fundal pentru opțiunea Culoare personalizată sau introduceți un cod hexazecimal de șase caractere.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Data de expirare a anunțului',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Setați data la care anunțul va expira și va deveni dezactivat. Lăsați acest câmp necompletat dacă nu doriți ca anunțul să expire.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Nu există anunțuri de afișat',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Creați anunț',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Editați anunțul',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Compuneți mesajul, alegeți-i publicul și controlați când apare.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Conţinut',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Titlul anunțului trebuie să aibă 255 de caractere sau mai puțin.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Aspect',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Ton de culoare',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Alegeți o schemă de culori prestabilită sau selectați Culoare personalizată pentru a vă alege pe a dvs.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Folosiți stilul de forum al fiecărui utilizator, alegeți o schemă de culori prestabilită sau selectați o culoare personalizată.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Folosește stilul forumului',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Această previzualizare folosește stilul panoului de administrare. Anunțul public este afișat în stilul forumului folosit de fiecare cititor.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutru',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informaţii',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Succes',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Ștergeți definitiv',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Lățimea mobilă',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript trebuie activat pentru previzualizare și funcționalitatea completă a editorului.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Anunțul a fost șters',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Anunțul forumului nu a putut fi șters',
 

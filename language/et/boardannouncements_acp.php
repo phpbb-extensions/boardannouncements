@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Foorumi Teadaannete seaded',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Siin saate hallata ja luua foorumil olevat teadaannet, mis kuvatakse teie foorumi kõigil lehtedel.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Kirjeldus',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Kirjeldus on liiga pikk. Mõned erimärgid vajavad täiendavat salvestusruumi.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Selle teadaande lühikirjeldus. See on nähtav ainult siin AKV-s, et aidata seda teadaannet tuvastada.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Kirjeldus on liiga pikk. Mõned erimärgid vajavad täiendavat salvestusruumi.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Kes saab vaadata seda Foorumi Teadaannet',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Luba kasutajatel keelata Foorumi Teadaannet',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Igaüks',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Foorumi Teadaannete tausta värv',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Valige värv või sisestage kuuekohaline kuueteistkümnendkood. Suvandi „Kasuta foorumi stiili“ korral kustutage kood, et kasutada foorumi taustavärvi.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Taustavärvi valija',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Taustavärvi kuueteistkümnendkood',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Taustavärv peab olema kuuekohaline kuueteistkümnendsüsteemis värvikood.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Valige suvandi Kohandatud värv taustavärv või sisestage kuuekohaline kuueteistkümnendkood.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Foorumi Teadaande aegumise kuupäev',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Määrake kuupäev, millal teadeanne lõppeb ja muutub nähtamatuks. Jätke see väli tühjaks, kui te ei soovi, et teadeanne aeguks.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Kuvamiseks pole tahvliteateid',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Loo teadaanne',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Muuda teadaannet',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Koostage sõnum, valige selle sihtrühm ja kontrollige, millal see kuvatakse.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Sisu',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Teadaannete päis peab olema 255 tähemärki või vähem.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Välimus',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Värvi toon',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Valige eelseadistatud värviskeem või valige oma värvi valimiseks Kohandatud värv.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Kasutage iga kasutaja foorumistiili, valige eelseadistatud värviskeem või määrake kohandatud värv.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Kasuta foorumi stiili',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'See eelvaade kasutab halduspaneeli stiili. Avalik kuulutus kuvatakse iga lugeja kasutatavas foorumi stiilis.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutraalne',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Teave',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Edu',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Kustuta jäädavalt',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobiilne laius',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Eelvaate ja redaktori täieliku funktsionaalsuse kasutamiseks peab JavaScript olema lubatud.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Juhatuse teade kustutati',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Juhatuse teadet ei saanud kustutada',
 

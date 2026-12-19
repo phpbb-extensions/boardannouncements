@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Ankündigungen - Einstellungen',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Verwaltung der Board-Ankündigung, die auf jeder Seite im Board angezeigt werden wird.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beschreibung',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Die Beschreibung ist zu lang. Einige Sonderzeichen benötigen zusätzlichen Speicherplatz.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Eine kurze Beschreibung für diese Ankündigung. Dies wird hier im ACP nur sichtbar sein, um die Identifizierung dieser Ankündigung zu erleichtern.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Die Beschreibung ist zu lang. Einige Sonderzeichen benötigen zusätzlichen Speicherplatz.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Wer kann diese Board-Ankündigung sehen',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Nutzern erlauben, die Board-Ankündigung zu schließen',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Alle',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Hintergrundfarbe für die Board-Ankündigung einstellen',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wählen Sie eine Farbe oder geben Sie einen sechsstelligen Hexadezimalcode ein. Wenn Sie „Board-Style verwenden“ auswählen, löschen Sie den Code, um die Hintergrundfarbe des Boards zu verwenden.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Auswahl der Hintergrundfarbe',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Hexadezimalcode für die Hintergrundfarbe',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Die Hintergrundfarbe muss ein sechsstelliger hexadezimaler Farbcode sein.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wählen Sie eine Hintergrundfarbe für die Option „Benutzerdefinierte Farbe“ oder geben Sie einen sechsstelligen Hexadezimalcode ein.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Ablaufdatum der Board-Ankündigung einstellen',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Setzen Sie das Datum, an dem die Ansage abläuft und deaktiviert wird. Lassen Sie dieses Feld leer, wenn Sie nicht möchten, dass die Ankündigung abläuft.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Es sind keine anzuzeigenden Board-Ankündigungen vorhanden',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Ankündigung erstellen',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Ankündigung bearbeiten',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Verfassen Sie die Nachricht, wählen Sie ihre Zielgruppe aus und steuern Sie, wann sie erscheint.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Inhalt',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Die Überschrift der Ankündigung darf maximal 255 Zeichen lang sein.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Aussehen',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Farbton',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Wählen Sie ein voreingestelltes Farbschema oder wählen Sie „Benutzerdefinierte Farbe“, um Ihr eigenes zu wählen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Verwenden Sie den Board-Style des jeweiligen Benutzers, wählen Sie ein voreingestelltes Farbschema oder legen Sie eine benutzerdefinierte Farbe fest.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Board-Style verwenden',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Diese Vorschau verwendet den Style des Administrationsbereichs. Die öffentliche Ankündigung wird im Board-Style angezeigt, den der jeweilige Leser verwendet.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Information',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Erfolg',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Dauerhaft löschen',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobile Breite',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript muss für die Vorschau und den vollen Funktionsumfang des Editors aktiviert sein.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Die Vorstandsmitteilung wurde gelöscht',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Die Board-Ankündigung konnte nicht gelöscht werden',
 

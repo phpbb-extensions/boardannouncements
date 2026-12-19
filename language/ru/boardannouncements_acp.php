@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Настройки объявлений',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Здесь вы можете создавать и управлять объявлениями, которые будут отображаться на страницах вашей конференции.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Описание',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Описание слишком длинное. Некоторые специальные символы требуют дополнительного места для хранения.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Краткое описание, которое будет видно только в ACP и поможет идентифицировать данное объявление.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Описание слишком длинное. Некоторые специальные символы требуют дополнительного места для хранения.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Кто может видеть это объявление',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Разрешить пользователям скрывать это объявление',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Все',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Цвет фона',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Выберите цвет или введите шестизначный шестнадцатеричный код. Если выбран вариант «Использовать стиль форума», удалите код, чтобы использовать цвет фона форума.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Выбор цвета фона',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Шестнадцатеричный код цвета фона',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Цвет фона должен быть шестизначным шестнадцатеричным кодом цвета.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Выберите цвет фона для параметра «Пользовательский цвет» или введите шестизначный шестнадцатеричный код.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Срок действия',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Установка даты и времени, при наступлении которых объявление будет отключено. Оставьте поле пустым, чтобы сделать объявление постоянным.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Нет объявлений для отображения',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Создать объявление',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Изменить объявление',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Составьте сообщение, выберите его аудиторию и укажите, когда оно появится.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Содержание',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Заголовок объявления должен содержать не более 255 символов.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Появление',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Цветовой тон',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Выберите предустановленную цветовую схему или выберите «Пользовательский цвет», чтобы выбрать свою собственную.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Используйте стиль форума каждого пользователя, выберите предустановленную цветовую схему или задайте пользовательский цвет.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Использовать стиль форума',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'В предпросмотре используется стиль панели администратора. Публичное объявление отображается в стиле форума, который использует каждый читатель.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Нейтральный',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Информация',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Успех',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Удалить навсегда',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Мобильная ширина',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Включите JavaScript для использования всех функций редактора объявлений.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Объявление было удалено',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Объявление не может быть удалено',
 

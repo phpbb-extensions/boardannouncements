@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Paramètres de l’annonce du forum',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Sur cette page vous pouvez gérer et créer une annonce de forum qui sera affichée sur chaque page de votre forum.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Description',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La description est trop longue. Certains caractères spéciaux nécessitent un espace de stockage supplémentaire.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Une brève description de cette annonce. Cela ne sera visible qu‘ici dans le PCA pour aider à identifier cette annonce.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La description est trop longue. Certains caractères spéciaux nécessitent un espace de stockage supplémentaire.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Qui peut voir l’annonce du forum',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Permettre aux utilisateurs de masquer l’annonce du forum',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Tous les utilisateurs',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Couleur d’arrière-plan de l’annonce du forum',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Choisissez une couleur ou saisissez un code hexadécimal à six caractères. Si vous sélectionnez « Utiliser le style du forum », effacez le code pour utiliser la couleur d’arrière-plan du forum.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Sélecteur de couleur d\'arrière-plan',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Code hexadécimal de la couleur de fond',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'La couleur d’arrière-plan doit être un code couleur hexadécimal à six caractères.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Choisissez une couleur d\'arrière-plan pour l\'option Couleur personnalisée ou entrez un code hexadécimal à six caractères.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Date d’expiration de l’annonce du forum',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Permet de définir la date d’expiration, après laquelle, l’annonce du forum sera désactivée. Laisser ce champ vide pour ne pas expirer l’annonce du forum.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Il n‘y a aucune annonce à afficher',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Créer une annonce',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Modifier l\'annonce',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Composez le message, choisissez son public et contrôlez le moment où il apparaît.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Contenu',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Le titre de l’annonce doit comporter 255 caractères ou moins.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Apparence',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Tonalité de couleur',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Choisissez un jeu de couleurs prédéfini ou sélectionnez Couleur personnalisée pour choisir la vôtre.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Utilisez le style du forum de chaque utilisateur, sélectionnez un jeu de couleurs prédéfini ou choisissez une couleur personnalisée.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Utiliser le style du forum',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Cet aperçu utilise le style du panneau d’administration. L’annonce publique s’affiche dans le style du forum utilisé par chaque lecteur.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutre',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Information',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Succès',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Supprimer définitivement',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Largeur mobile',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript doit être activé pour l’aperçu et toutes les fonctionnalités de l’éditeur.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'L‘annonce du forum a été supprimée',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'L‘annonce du forum n‘a pas pu être supprimée',
 

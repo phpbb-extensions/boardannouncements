@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'إعدادات لوحة الإعلانات',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'هنا يمكنك إدارة وإنشاء لوحات إعلانية تظهر في جميع صفحات منتداك.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'وصف',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'الوصف طويل جدًا. تتطلب بعض الأحرف الخاصة مساحة تخزين إضافية.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'وصف موجز لهذا الإعلان. سيكون هذا مرئيًا هنا فقط في ACP للمساعدة في تحديد هذا الإعلان.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'الوصف طويل جدًا. تتطلب بعض الأحرف الخاصة مساحة تخزين إضافية.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'من يستطيع مشاهدة لوحة الإعلانات هذه',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'السماح للمستخدمين برفض لوحة الإعلانات هذه',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'كل واحد',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'لون خلفية لوحة الإعلانات',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'اختر لونًا أو أدخل رمزًا سداسيًا عشريًا من ستة أحرف. عند اختيار «استخدام نمط المنتدى»، امسح الرمز لاستخدام لون خلفية المنتدى.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'منتقي لون الخلفية',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'لون الخلفية رمز سداسي عشري',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'يجب أن يكون لون الخلفية رمز لون سداسي عشري مكونًا من ستة أحرف.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'اختر لون خلفية لخيار اللون المخصص، أو أدخل رمزًا سداسيًا عشريًا مكونًا من ستة أحرف.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'تاريخ نهاية لوحة الإعلانات',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'ضع تاريخ لإخفاء لوحة الإعلانات أوتوماتيكيا. اتركها فارغة لجعل لوحة الإعلانات دائمة وغير محددة بتاريخ.',
@@ -77,9 +75,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_INDEX_PAGE'		=> 'مؤشر المجلس',
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'لا توجد إعلانات لوحة لعرضها',
-	'BOARD_ANNOUNCEMENTS_ADD'				=> 'إنشاء إعلان',
-
-	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'تعديل اعلان',
+	'BOARD_ANNOUNCEMENTS_ADD'				=> 'إنشاء إعلان',	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'تعديل اعلان',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'قم بتأليف الرسالة واختيار جمهورها والتحكم في وقت ظهورها.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'محتوى',
 	'BOARD_ANNOUNCEMENTS_TITLE'				=> 'عنوان الإعلان',
@@ -87,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'يجب أن يكون عنوان الإعلان 255 حرفًا أو أقل.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'مظهر',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'نغمة اللون',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'اختر نظام ألوان محدد مسبقًا، أو حدد لونًا مخصصًا لاختيار اللون الخاص بك.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'استخدم نمط المنتدى الخاص بكل مستخدم، أو اختر نظام ألوان محددًا مسبقًا، أو اختر لونًا مخصصًا.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'استخدام نمط المنتدى',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'تستخدم هذه المعاينة نمط لوحة الإدارة. ويظهر الإعلان العام بنمط المنتدى الذي يستخدمه كل قارئ.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'حيادي',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'معلومة',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'نجاح',
@@ -140,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'حذف نهائيا',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'عرض الجوال',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'يجب تمكين JavaScript للمعاينة والاستفادة من جميع وظائف المحرر.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'تم حذف إعلان المجلس',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'لا يمكن حذف إعلان المجلس',
 

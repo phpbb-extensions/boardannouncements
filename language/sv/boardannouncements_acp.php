@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Inställningar för forummeddelanden',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Här kan du hantera och skapa ett forummeddelande som kommer att visas på varje sida i ditt forum.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beskrivning',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivningen är för lång. Vissa specialtecken kräver ytterligare lagringsutrymme.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'En kort beskrivning av detta tillkännagivande. Detta kommer bara att vara synligt här i ACP för att hjälpa till att identifiera detta tillkännagivande.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivningen är för lång. Vissa specialtecken kräver ytterligare lagringsutrymme.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Vem kan se detta forummeddelande',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Tillåt användare att stänga detta forummeddelande',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Alla',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Forummeddelandets bakgrundsfärg',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Välj en färg eller ange en hexadecimal kod med sex tecken. Om du väljer ”Använd forumets stil” ska du rensa koden för att använda forumets bakgrundsfärg.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Bakgrundsfärgväljare',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Bakgrundsfärg hexadecimal kod',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Bakgrundsfärgen måste vara en hexadecimal färgkod med sex tecken.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Välj en bakgrundsfärg för alternativet Anpassad färg eller ange en sexteckens hexadecimal kod.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Forummeddelandets utgångsdatum',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Ange datum då meddelandet upphör och bli inaktiverat. Lämna det här fältet tomt om du inte vill att meddelandet upphör att gälla.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Det finns inga styrelsemeddelanden att visa',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Skapa meddelande',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Redigera meddelande',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Skriv meddelandet, välj dess målgrupp och kontrollera när det visas.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Innehåll',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Meddelandets rubrik måste vara 255 tecken eller färre.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Utseende',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Färgton',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Välj ett förinställt färgschema eller välj Anpassad färg för att välja din egen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Följ varje användares forumstil, välj ett förinställt färgschema eller välj en anpassad färg.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Använd forumets stil',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Den här förhandsgranskningen använder administrationspanelens stil. Det offentliga meddelandet visas med den forumstil som varje läsare använder.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Information',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Framgång',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Ta bort permanent',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobil bredd',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript måste vara aktiverat för förhandsgranskning och full redigeringsfunktionalitet.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Styrelsens kungörelse raderades',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Styrelsens meddelande kunde inte raderas',
 

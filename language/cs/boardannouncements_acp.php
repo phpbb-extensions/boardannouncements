@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Nastavení Board oznámení',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Zde můžete spravovat a vytvořit oznámení, které se bude zobrazovat na každé stránce vašeho fóra.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Popis',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Popis je příliš dlouhý. Některé speciální znaky vyžadují další úložný prostor.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Krátký popis tohoto oznámení. Toto bude viditelné pouze zde v AKT, aby bylo možné toto oznámení identifikovat.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Popis je příliš dlouhý. Některé speciální znaky vyžadují další úložný prostor.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Komu nechat zobrazit toto oznámení',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Povolit uživatelům odmítnout toto oznámení',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Každý',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Barva pozadí oznámení',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Vyberte barvu nebo zadejte šestimístný hexadecimální kód. Při volbě „Použít styl fóra“ kód smažte, chcete-li použít barvu pozadí fóra.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Výběr barvy pozadí',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Hexadecimální kód barvy pozadí',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Barva pozadí musí být šestimístný hexadecimální kód barvy.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Vyberte barvu pozadí pro volbu Vlastní barva nebo zadejte šestimístný hexadecimální kód.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Datum vypršení platnosti oznámení',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Nastavte datum vypršení platnosti oznámení a jeho zrušení. Nechte toto pole prázdné, pokud nechcete, aby oznámení vypršela.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Nejsou zde žádná oznámení na fóru k zobrazení',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Vytvořit oznámení',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Upravit oznámení',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Vytvořte zprávu, vyberte její publikum a určete, kdy se zobrazí.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Obsah',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Nadpis oznámení musí mít 255 znaků nebo méně.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Vzhled',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Barevný tón',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Vyberte přednastavené barevné schéma nebo vyberte Vlastní barvu a vyberte si vlastní.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Použijte styl fóra každého uživatele, vyberte přednastavené barevné schéma nebo zvolte vlastní barvu.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Použít styl fóra',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Tento náhled používá styl administrace. Veřejné oznámení se zobrazí ve stylu fóra, který používá každý čtenář.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutrální',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informace',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Úspěch',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Smazat trvale',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobilní šířka',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Pro náhled a plnou funkčnost editoru musí být povolen JavaScript.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Oznámení rady bylo smazáno',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Oznámení fóra se nepodařilo smazat',
 
