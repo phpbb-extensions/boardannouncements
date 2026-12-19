@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Nastavitve obvestil na forumu',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Tukaj lahko upravljate in ustvarite obvestilo na plošči, ki bo prikazana na vsaki strani vašega foruma.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Opis',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis je predolg. Nekateri posebni znaki zahtevajo dodaten prostor za shranjevanje.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Kratek opis za to objavo. To bo vidno samo tukaj v ACP, da bo lažje prepoznati to objavo.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis je predolg. Nekateri posebni znaki zahtevajo dodaten prostor za shranjevanje.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Kdo si lahko ogleda to obvestilo na forumu',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Dovoli uporabnikom, da opustijo to obvestilo na plošči',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Vsi',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Barva ozadja za obvestilo na tabli',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Izberite barvo ali vnesite šestmestno šestnajstiško kodo. Če izberete »Uporabi slog foruma«, izbrišite kodo, da se uporabi barva ozadja foruma.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Izbirnik barv ozadja',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Šestnajstiška koda barve ozadja',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Barva ozadja mora biti šestmestna šestnajstiška barvna koda.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Izberite barvo ozadja za možnost Barva po meri ali vnesite šestmestno šestnajstiško kodo.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Datum izteka obvestila na plošči',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Nastavite datum, ko bo obvestilo poteklo in postalo onemogočena. Pustite to polje prazno, če ne želite, da obvestilo poteče.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Ni obvestil na plošči za prikaz',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Ustvari obvestilo',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Uredi obvestilo',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Sestavite sporočilo, izberite njegovo občinstvo in nadzirajte, kdaj se pojavi.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Vsebina',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Naslov obvestila mora imeti 255 znakov ali manj.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Videz',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Barvni ton',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Izberite prednastavljeno barvno shemo ali izberite barvo po meri, da izberete svojo.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Uporabite slog foruma posameznega uporabnika, izberite prednastavljeno barvno shemo ali določite barvo po meri.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Uporabi slog foruma',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Ta predogled uporablja slog skrbniške nadzorne plošče. Javno obvestilo se prikaže v slogu foruma, ki ga uporablja posamezni bralec.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Nevtralno',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informacije',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Uspeh',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Trajno izbriši',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobilna širina',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Za predogled in polno delovanje urejevalnika mora biti omogočen JavaScript.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Obvestilo na tabli je bilo izbrisano',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Objave na tabli ni bilo mogoče izbrisati',
 

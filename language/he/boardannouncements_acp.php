@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'הגדרות הכרזות מערכת',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'כאן תוכל לנהל וליצור הכרזת מערכת שתופיע בכל עמוד במערכת שלך.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'תֵאוּר',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'התיאור ארוך מדי. תווים מיוחדים מסוימים דורשים שטח אחסון נוסף.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'תיאור קצר להודעה זו. זה יהיה גלוי רק כאן ב-ACP כדי לסייע בזיהוי ההודעה הזו.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'התיאור ארוך מדי. תווים מיוחדים מסוימים דורשים שטח אחסון נוסף.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'מי רשאי לצפות בהכרזה זו',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'אפשר למשתמשים להסתיר את הכרזת המערכת',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'כל אחד',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'צבע רקע של הכרזת המערכת',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'בחר צבע או הזן קוד הקסדצימלי בן שישה תווים. בעת בחירה באפשרות ״שימוש בסגנון הפורום״, מחק את הקוד כדי להשתמש בצבע הרקע של הפורום.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'בוחר צבעי רקע',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'צבע רקע קוד הקסדצימלי',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'צבע הרקע חייב להיות קוד צבע הקסדצימלי בן שישה תווים.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'בחר צבע רקע עבור האפשרות צבע מותאם אישית, או הזן קוד הקסדצימלי בן שישה תווים.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'מועד הפסקת פרסום של הכרזת פורום',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'בחר תאריך שבו ההכרזה תפסיק להיות מפורסמת. השאר ריק אם ברצונך שההכרזה לא תופסק.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'אין הודעות לוח להצגה',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'צור הודעה',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'ערוך הודעה',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'צור את ההודעה, בחר את הקהל שלה, ושלוט מתי היא מופיעה.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'תוֹכֶן',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'כותרת ההודעה חייבת להכיל 255 תווים או פחות.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'הוֹפָעָה',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'גוון צבע',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'בחר ערכת צבעים מוגדרת מראש, או בחר צבע מותאם אישית כדי לבחור צבע משלך.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'השתמש בסגנון הפורום של כל משתמש, בחר ערכת צבעים מוגדרת מראש או בחר צבע מותאם אישית.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'שימוש בסגנון הפורום',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'תצוגה מקדימה זו משתמשת בסגנון לוח הבקרה למנהלים. ההכרזה הציבורית מוצגת בסגנון הפורום שבו משתמש כל קורא.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'נֵטרָלִי',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'מֵידָע',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'הַצלָחָה',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'מחק לצמיתות',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'רוחב נייד',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'יש להפעיל JavaScript עבור תצוגה מקדימה ופונקציונליות מלאה של העורך.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'הודעת הדירקטוריון נמחקה',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'לא ניתן היה למחוק את הודעת הדירקטוריון',
 

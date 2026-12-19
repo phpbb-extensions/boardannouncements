@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> '討論區公告設定',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> '在這裡，可以建立與管理您的討論區公告。',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> '描述',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> '描述過長。某些特殊字元需要額外的儲存空間。',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> '此公告的簡短說明。這僅在 ACP 中可見，以幫助識別此公告。',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> '描述過長。某些特殊字元需要額外的儲存空間。',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> '誰可以查看此討論區公告',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> '允許使用者關閉這則討論區公告',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> '每個人',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> '討論區公告背景顏色',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> '選擇顏色或輸入六位十六進位代碼。選擇「使用討論區風格」時，清除代碼即可使用討論區的背景顏色。',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> '背景顏色選擇器',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> '背景顏色十六進位代碼',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> '背景顏色必須是六位十六進位顏色代碼。',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> '為自訂顏色選項選擇背景顏色，或輸入六個字元的十六進位代碼。',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> '討論區公告截止日期',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> '設定公告將到期的日期並變為停用。如果您不希望公告過期，請將此欄位留白。',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> '沒有可顯示的討論區公告',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> '建立公告',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> '編輯公告',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> '撰寫訊息、選擇受眾並控制訊息的顯示時間。',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> '內容',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> '公告標題不得超過 255 個字元。',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> '外貌',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> '色調',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> '選擇預設的配色方案，或選擇自訂顏色來選擇您自己的配色方案。',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> '使用每位使用者的討論區風格、選擇預設配色方案，或指定自訂顏色。',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> '使用討論區風格',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> '此預覽使用管理控制台的風格。公開公告會依每位讀者使用的討論區風格顯示。',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> '中性的',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> '資訊',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> '成功',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => '永久刪除',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> '移動寬度',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => '必須啟用 JavaScript 才能使用預覽和編輯器的完整功能。',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> '討論區公告已刪除',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> '討論區公告無法刪除',
 

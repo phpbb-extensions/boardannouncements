@@ -41,11 +41,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Site Duyuruları ayarları',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Buradan sitenin her sayfasında görünecek site duyurusunu yönetebilir ve yeni bir duyuru oluşturabilirsin.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Tanım',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Açıklama çok uzun. Bazı özel karakterler ek depolama alanı gerektirir.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Bu duyuru için kısa bir tanım. Bu, yalnızca bu duyurunun tanımlanmasına yardımcı olmak için YKP’de görünür olacaktır.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Açıklama çok uzun. Bazı özel karakterler ek depolama alanı gerektirir.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Bu site duyurusunu kimler görebilir',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Kullanıcıların bu site duyurusunu savmalarına izin ver',
@@ -54,10 +52,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Herkes',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Site duyurusu arkaplan rengi',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Bir renk seçin veya altı basamaklı onaltılık bir kod girin. “Forum stilini kullan” seçeneği seçiliyse forumun arka plan rengini kullanmak için kodu silin.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Arka plan rengi seçici',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Arka plan rengi onaltılık kod',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Arka plan rengi altı karakterli onaltılık bir renk kodu olmalıdır.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Özel renk seçeneği için bir arka plan rengi seçin veya altı karakterli onaltılık bir kod girin.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Site duyurusu son kullanma tarihi',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Duyurunun kullanımının sona ereceği tarihi ayarlayın ve böylece o tarihte devre dışı bırakın. Duyurunun sona ermesini istemiyorsanız bu alanı boş bırakın.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Gösterilecek site duyurusu yok',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Duyuru Oluştur',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Duyuru düzenle',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Mesajı oluşturun, hedef kitlesini seçin ve ne zaman görüneceğini kontrol edin.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'İçerik',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Duyuru başlığı 255 karakter veya daha az olmalıdır.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Dış görünüş',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Renk tonu',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Önceden ayarlanmış bir renk şeması seçin veya kendinizinkini seçmek için Özel renk\'i seçin.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Her kullanıcının forum stilini kullanın, önceden ayarlanmış bir renk şeması seçin veya özel bir renk belirleyin.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Forum stilini kullan',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Bu önizleme yönetim panelinin stilini kullanır. Herkese açık duyuru, her okuyucunun kullandığı forum stiliyle gösterilir.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Doğal',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Bilgi',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Başarı',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Kalıcı olarak sil',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobil genişlik',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Önizleme ve tam düzenleyici işlevselliği için JavaScript etkinleştirilmelidir.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Site duyurusu silindi',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Site duyurusu silinemedi',
 

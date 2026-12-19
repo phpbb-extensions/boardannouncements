@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Indstillinger for boardbekendtgørelser',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Her kan du håndtere og oprette en boardbekendtgørelse som vises på alle sider på dit board.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beskrivelse',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivelsen er for lang. Nogle specialtegn kræver ekstra lagerplads.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'En kort beskrivelse af denne meddelelse. Dette vil kun være synligt her i ACP for at hjælpe med at identificere denne meddelelse.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivelsen er for lang. Nogle specialtegn kræver ekstra lagerplads.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Hvem kan se boardbekendtgørelsen',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Tillad brugere at lukke boardbekendtgørelsen',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Alle',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Baggrundsfarve for boardbekendtgørelse',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Vælg en farve, eller indtast en hexadecimal kode på seks tegn. Når du har valgt „Brug forummets typografi“, skal du slette koden for at bruge forummets baggrundsfarve.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Baggrundsfarvevælger',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Baggrundsfarve hexadecimal kode',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Baggrundsfarven skal være en sekscifret hexadecimal farvekode.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Vælg en baggrundsfarve til indstillingen Brugerdefineret farve, eller indtast en seks-tegns hexadecimal kode.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Udløbsdato for boardbekendtgørelse',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Indstil datoen, hvor bekendtgørelsen udløber og deaktiveres. Lad feltet være tomt, hvis bekendtgørelsen ikke skal udløbe.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Der er ingen bestyrelsesmeddelelser at vise',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Opret meddelelse',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Rediger meddelelse',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Skriv beskeden, vælg dens målgruppe, og kontroller, hvornår den vises.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Tilfreds',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Meddelelsesoverskriften skal være på 255 tegn eller færre.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Udseende',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Farvetone',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Vælg et forudindstillet farveskema, eller vælg Brugerdefineret farve for at vælge din egen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Følg hver brugers forumtypografi, vælg et forudindstillet farveskema, eller vælg en brugerdefineret farve.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Brug forummets typografi',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Denne forhåndsvisning bruger administrationspanelets typografi. Den offentlige meddelelse vises med den typografi, som hver læser bruger på forummet.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Information',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Succes',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Slet permanent',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobil bredde',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript skal være aktiveret for forhåndsvisning og fuld editorfunktionalitet.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Bestyrelsens meddelelse blev slettet',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Bestyrelsens meddelelse kunne ikke slettes',
 

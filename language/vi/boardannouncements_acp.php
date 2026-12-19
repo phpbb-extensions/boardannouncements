@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Cấu hình bảng thông báo',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Tại đây bạn có thể viết thông báo trên diễn đàn.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Sự miêu tả',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Mô tả quá dài. Một số ký tự đặc biệt cần thêm dung lượng lưu trữ.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Một mô tả ngắn cho thông báo này. Điều này sẽ chỉ hiển thị ở đây trong ACP để giúp xác định thông báo này.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Mô tả quá dài. Một số ký tự đặc biệt cần thêm dung lượng lưu trữ.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Ai có thể thấy thông báo',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Cho phép thành viên tắt thông báo',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Mọi người',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Màu nền của khung thông báo',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Chọn một màu hoặc nhập mã thập lục phân gồm sáu ký tự. Nếu chọn “Dùng giao diện diễn đàn”, hãy xóa mã để dùng màu nền của diễn đàn.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Bộ chọn màu nền',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Mã thập lục phân màu nền',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Màu nền phải là mã màu thập lục phân gồm sáu ký tự.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Chọn màu nền cho tùy chọn Màu tùy chỉnh hoặc nhập mã thập lục phân gồm sáu ký tự.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Ngày hết hạn',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Đặt ngày thông báo sẽ hết hạn và bị vô hiệu hóa. Để trống trường này nếu bạn không muốn thông báo hết hạn.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Không có thông báo bảng nào để hiển thị',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Tạo thông báo',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Chỉnh sửa thông báo',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Soạn tin nhắn, chọn đối tượng và kiểm soát thời điểm tin nhắn xuất hiện.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Nội dung',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Tiêu đề thông báo phải có 255 ký tự trở xuống.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Vẻ bề ngoài',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Tông màu',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Chọn một bảng màu đặt sẵn hoặc chọn Màu tùy chỉnh để chọn màu của riêng bạn.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Dùng giao diện diễn đàn của từng người dùng, chọn một bảng màu đặt sẵn hoặc chọn màu tùy chỉnh.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Dùng giao diện diễn đàn',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Bản xem trước này dùng giao diện của bảng điều khiển quản trị. Thông báo công khai hiển thị theo giao diện diễn đàn mà mỗi người đọc sử dụng.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Trung lập',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Thông tin',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Thành công',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Xóa vĩnh viễn',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Chiều rộng di động',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Phải bật JavaScript để xem trước và sử dụng đầy đủ chức năng của trình soạn thảo.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Thông báo trên bảng đã bị xóa',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Không thể xóa thông báo trên bảng',
 

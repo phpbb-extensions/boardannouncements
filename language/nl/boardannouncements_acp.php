@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Forum aankondigings instellingen',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Hier kan je een forum aankondiging beheren en aanmaken, die weergegeven zal worden op elke pagina van je forum.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beschrijving',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'De beschrijving is te lang. Sommige speciale tekens vereisen extra opslagruimte.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Een korte beschrijving van deze aankondiging. Dit zal alleen hier in de ACS zichtbaar zijn om deze aankondiging te helpen identificeren.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'De beschrijving is te lang. Sommige speciale tekens vereisen extra opslagruimte.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Wie kan deze forum aankondiging bekijken',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Sta gebruikers toe om deze forum aankondiging te sluiten',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Iedereen',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Forum aankondiging achtergrondkleur',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Kies een kleur of voer een hexadecimale code van zes tekens in. Als u ‘Forumstijl gebruiken’ kiest, wist u de code om de achtergrondkleur van het forum te gebruiken.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Achtergrondkleurkiezer',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Achtergrondkleur hexadecimale code',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'De achtergrondkleur moet een hexadecimale kleurcode van zes tekens zijn.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Kies een achtergrondkleur voor de optie Aangepaste kleur of voer een hexadecimale code van zes tekens in.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Vervaldatum forum aankondiging',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Stel een datum in waarop de forum aankondiging vervalt en uitgeschakeld wordt. Laat dit veld leeg als je de forum aankondiging niet wilt laten vervallen.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Er zijn geen bordmededelingen om weer te geven',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Aankondiging maken',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Aankondiging bewerken',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Stel het bericht samen, kies het publiek en bepaal wanneer het verschijnt.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Inhoud',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'De kop van de aankondiging mag maximaal 255 tekens lang zijn.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Verschijning',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Kleurtoon',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Kies een vooraf ingesteld kleurenschema of selecteer Aangepaste kleur om uw eigen kleur te kiezen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Volg de forumstijl van elke gebruiker, kies een vooraf ingesteld kleurenschema of stel een aangepaste kleur in.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Forumstijl gebruiken',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Dit voorbeeld gebruikt de stijl van het beheerderspaneel. De openbare aankondiging wordt weergegeven in de forumstijl die elke lezer gebruikt.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutrale',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informatie',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Succes',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Permanent verwijderen',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobiele breedte',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript moet zijn ingeschakeld voor het voorbeeld en de volledige editorfunctionaliteit.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'De bestuursmededeling is verwijderd',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'De bestuursmededeling kon niet worden verwijderd',
 

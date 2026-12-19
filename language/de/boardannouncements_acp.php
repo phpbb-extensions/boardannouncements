@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Einstellungen Board-Ankündigungen',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Hier kannst du deine Board-Ankündigungen verwalten.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beschreibung',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Die Beschreibung ist zu lang. Einige Sonderzeichen benötigen zusätzlichen Speicherplatz.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Eine kurze Beschreibung für diese Ankündigung. Dies wird lediglich im ACP angezeigt, um bei der Identifizierung dieser Ankündigung zu helfen.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Die Beschreibung ist zu lang. Einige Sonderzeichen benötigen zusätzlichen Speicherplatz.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Wer kann diese Board-Ankündigung sehen',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Mitgliedern erlauben, die Board-Ankündigung zu schließen',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Alle',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Hintergrundfarbe der Board-Ankündigung',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wähle eine Farbe oder gib einen sechsstelligen Hexadezimalcode ein. Wenn du „Board-Style verwenden“ auswählst, lösche den Code, um die Hintergrundfarbe des Boards zu verwenden.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Auswahl der Hintergrundfarbe',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Hexadezimalcode für die Hintergrundfarbe',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Die Hintergrundfarbe muss ein sechsstelliger hexadezimaler Farbcode sein.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wähle eine Hintergrundfarbe für die Option „Benutzerdefinierte Farbe“ oder gib einen sechsstelligen Hexadezimalcode ein.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Ablaufdatum der Board-Ankündigung einstellen',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Setze das Datum, an dem die Ankündigung abläuft und deaktiviert wird. Lasse dieses Feld leer, wenn du nicht willst, dass die Ankündigung abläuft.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Da sind keine Board-Ankündigungen zur Anzeige',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Erstelle Ankündigung',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Ankündigung bearbeiten',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Verfasse die Nachricht, wähle ihre Zielgruppe aus und lege fest, wann sie erscheint.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Inhalt',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Die Überschrift der Ankündigung darf maximal 255 Zeichen lang sein.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Aussehen',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Farbton',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Wähle ein voreingestelltes Farbschema oder „Benutzerdefinierte Farbe“, um eine eigene Farbe auszuwählen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Verwende den Board-Style des jeweiligen Benutzers, wähle ein voreingestelltes Farbschema oder lege eine benutzerdefinierte Farbe fest.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Board-Style verwenden',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Diese Vorschau verwendet den Style des Administrationsbereichs. Die öffentliche Ankündigung wird im Board-Style angezeigt, den der jeweilige Leser verwendet.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Information',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Erfolg',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Dauerhaft löschen',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobile Breite',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript muss für die Vorschau und den vollen Funktionsumfang des Editors aktiviert sein.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Die Board-Ankündigung wurde gelöscht',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Die Board-Ankündigung konnte nicht gelöscht werden',
 
