@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Ρυθμίσεις ανακοινώσεων Δ. Συζήτησης',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Εδώ μπορείτε να διαχειριστείτε και να δημιουργήσετε την ανακοίνωση που θα εμφανίζεται σε κάθε σελίδα της Δ. Συζήτησή σας.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Περιγραφή',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Η περιγραφή είναι πολύ μεγάλη. Ορισμένοι ειδικοί χαρακτήρες απαιτούν επιπλέον χώρο αποθήκευσης.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Μια σύντομη περιγραφή της ανακοίνωσης. Αυτή θα είναι ορατή μόνο στο ACP για να αναγνωρίζετε την ανακοίνωση.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Η περιγραφή είναι πολύ μεγάλη. Ορισμένοι ειδικοί χαρακτήρες απαιτούν επιπλέον χώρο αποθήκευσης.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Ποιος μπορεί να δει αυτή την ανακοίνωση',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Επιτρέψτε στα μέλη να κλείνουν το πλαίσιο της ανακοίνωσης',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Καθένας',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Χρώμα φόντου ανακοίνωσης',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Επιλέξτε ένα χρώμα ή εισαγάγετε έναν δεκαεξαδικό κωδικό έξι χαρακτήρων. Με την επιλογή «Χρήση του στυλ της κοινότητας», διαγράψτε τον κωδικό για να χρησιμοποιηθεί το χρώμα φόντου της κοινότητας.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Επιλογέας χρώματος φόντου',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Δεκαεξαδικός κώδικας χρώματος φόντου',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Το χρώμα φόντου πρέπει να είναι ένας εξαψήφιος δεκαεξαδικός κωδικός χρώματος.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Επιλέξτε ένα χρώμα φόντου για την επιλογή Προσαρμοσμένο χρώμα ή εισαγάγετε έναν δεκαεξαδικό κώδικα έξι χαρακτήρων.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Ημερομηνία λήξης ανακοίνωσης',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Ορίστε την ημερομηνία λήξης της ανακοίνωσης. Αφήστε το πεδίο κενό αν η ανακοίνωση δεν θα έχει ημερομηνία λήξης.',
@@ -77,9 +75,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_INDEX_PAGE'		=> 'Ευρετήριο πινάκων',
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Δεν υπάρχουν ανακοινώσεις για εμφάνιση',
-	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Δημιουργία ανακοίνωσης',
-
-	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Επεξεργασία ανακοίνωσης',
+	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Δημιουργία ανακοίνωσης',	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Επεξεργασία ανακοίνωσης',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Συνθέστε το μήνυμα, επιλέξτε το κοινό του και ελέγξτε πότε εμφανίζεται.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Περιεχόμενο',
 	'BOARD_ANNOUNCEMENTS_TITLE'				=> 'Επικεφαλίδα ανακοίνωσης',
@@ -87,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Η επικεφαλίδα της ανακοίνωσης πρέπει να αποτελείται από 255 χαρακτήρες ή λιγότερους.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Εμφάνιση',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Χρωματικός τόνος',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Επιλέξτε έναν προκαθορισμένο συνδυασμό χρωμάτων ή επιλέξτε Προσαρμοσμένο χρώμα για να επιλέξετε το δικό σας.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Ακολουθήστε το στυλ της κοινότητας που χρησιμοποιεί κάθε χρήστης, επιλέξτε έναν προκαθορισμένο συνδυασμό χρωμάτων ή ορίστε ένα προσαρμοσμένο χρώμα.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Χρήση του στυλ της κοινότητας',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Αυτή η προεπισκόπιση χρησιμοποιεί το στυλ του πίνακα διαχείρισης. Η δημόσια ανακοίνωση εμφανίζεται με το στυλ της κοινότητας που χρησιμοποιεί κάθε αναγνώστης.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Ουδέτερος',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Πληροφορίες',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Επιτυχία',
@@ -140,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Διαγραφή οριστικά',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Πλάτος κινητού',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'Η JavaScript πρέπει να είναι ενεργοποιημένη για την προεπισκόπηση και την πλήρη λειτουργικότητα του επεξεργαστή.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Η ανακοίνωση έχει διαγράφηκε',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Η ανακοίνωση δεν μπορεί να διαγραφεί',
 

@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Instillinger for forummeldinger',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Her kan du behandle og opprette en forummelding som vil bli vist på hver side i forumet ditt.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Beskrivelse',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivelsen er for lang. Noen spesialtegn krever ekstra lagringsplass.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'En kort beskrivelse av denne kunngjøringen. Dette vil bare være synlig her i ACP for å hjelpe med å identifisere denne kunngjøringen.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Beskrivelsen er for lang. Noen spesialtegn krever ekstra lagringsplass.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Hvem kan se denne forummeldingen',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'La brukere lukke denne forummeldingen',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Alle',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Bakgrunnsfarge for forummeldingen',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Velg en farge eller skriv inn en heksadesimal kode på seks tegn. Når du velger «Bruk forumstilen», kan du slette koden for å bruke forumets bakgrunnsfarge.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Bakgrunnsfargevelger',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Bakgrunnsfarge heksadesimal kode',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Bakgrunnsfargen må være en sekssifret heksadesimal fargekode.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Velg en bakgrunnsfarge for alternativet Egendefinert farge, eller skriv inn en seks-tegns heksadesimal kode.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Utløpsdato for forummeldingen',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Still inn datoen da kunngjøringen vil utløpe og bli deaktivert. La feltet være tomt hvis du ikke vil at kunngjøringen skal utløpe.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Det er ingen tavlekunngjøringer å vise',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Lag kunngjøring',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Rediger kunngjøringen',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Skriv meldingen, velg målgruppen og kontroller når den vises.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Innhold',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Kunngjøringsoverskriften må være på 255 tegn eller færre.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Utseende',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Fargetone',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Velg et forhåndsinnstilt fargeskjema, eller velg Egendefinert farge for å velge din egen.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Bruk forumstilen til hver bruker, velg et forhåndsinnstilt fargeskjema eller velg en egendefinert farge.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Bruk forumstilen',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Denne forhåndsvisningen bruker administrasjonspanelets stil. Den offentlige kunngjøringen vises med forumstilen hver leser bruker.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Nøytral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informasjon',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Suksess',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Slett permanent',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobil bredde',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript må være aktivert for forhåndsvisning og full redigeringsfunksjonalitet.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Styrekunngjøringen ble slettet',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Styrekunngjøringen kunne ikke slettes',
 

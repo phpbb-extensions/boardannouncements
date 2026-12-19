@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Postavke forumskih obavijesti',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Ovdje možeš dodavati i upravljati forumskim obavijestima (a) koje će biti prikazane na svakoj stranici foruma.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Opis',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis je predugačak. Neki posebni znakovi zahtijevaju dodatni prostor za pohranu.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Kratak opis ove objave. Ovo će biti vidljivo samo ovdje u ACP-u radi lakšeg prepoznavanja ove objave.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis je predugačak. Neki posebni znakovi zahtijevaju dodatni prostor za pohranu.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Tko može vidjeti ovu forumsku obavijest',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Omogući korisnicima/ama zatvaranje ove forumske obavijesti',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Svi/e',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Pozadinska boja forumske obavijesti',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Odaberi boju ili unesi heksadecimalni kod od šest znakova. Ako odabereš „Koristi stil foruma”, izbriši kod za korištenje boje pozadine foruma.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Alat za odabir pozadinske boje',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Heksadecimalni kod boje pozadine',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Pozadinska boja mora biti šesteroznamenkasti heksadecimalni kod boje.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Odaberi boju pozadine za opciju „Prilagođena boja” ili unesi heksadecimalni kod od šest znakova.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Datum isteka forumske obavijesti',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Na postavljeni datum, forumska obavijest će isteći i postati onemogućena. Ukoliko ne želiš da forumska obavijest istekne, ostavi ovo polje praznim.',
@@ -77,7 +75,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Nema najava na ploči za prikaz',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Napravite najavu',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Uredi najavu',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Sastavi poruku, odaberi publiku i odredi kada će se pojaviti.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Sadržaj',
@@ -86,7 +83,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Naslov najave mora imati 255 znakova ili manje.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Izgled',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Ton boje',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Odaberi unaprijed postavljenu shemu boja ili Prilagođenu boju za odabir vlastite boje.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Koristi stil foruma svakog korisnika, odaberi unaprijed postavljenu shemu boja ili odaberi prilagođenu boju.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Koristi stil foruma',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Ovaj pretpregled koristi stil administratorske ploče. Javna obavijest prikazuje se u stilu foruma koji koristi svaki čitatelj.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutralan',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informacija',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Uspjeh',
@@ -139,6 +138,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Izbriši trajno',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobilna širina',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript mora biti omogućen za pretpregled i punu funkcionalnost uređivača.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Oglas na ploči je izbrisan',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Obavijest ploče nije bilo moguće izbrisati',
 

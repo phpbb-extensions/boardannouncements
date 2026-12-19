@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Ajustes de anuncios del foro',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Aquí puede gestionar y crear un anuncio del foro que se mostrará en cada página de su foro.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Descripción',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La descripción es demasiado larga. Algunos caracteres especiales requieren espacio de almacenamiento adicional.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Una breve descripción de este anuncio. Esto solo será visible aquí en el PCA para ayudar a identificar este anuncio.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'La descripción es demasiado larga. Algunos caracteres especiales requieren espacio de almacenamiento adicional.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> '¿Quién puede ver los anuncios del foro?',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Permitir a los usuarios descartar este Anuncio del Foro',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Todos los usarios',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Color del fondo del anuncio del foro',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Elija un color o ingrese un código hexadecimal de seis caracteres. Si selecciona «Usar el estilo del foro», borre el código para usar el color de fondo del foro.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Selector de color de fondo',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Código hexadecimal del color de fondo',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'El color de fondo debe ser un código de color hexadecimal de seis caracteres.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Elija un color de fondo para la opción Color personalizado o ingrese un código hexadecimal de seis caracteres.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Fecha de caducidad del anuncio del foro',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Establezca la fecha en que el anuncio expirará y se desactivará. Deje este campo en blanco si no desea que el anuncio expire.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'No hay anuncios del foro para mostrar',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Crear anuncio',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Editar anuncio',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Redacta el mensaje, elige su audiencia y controla cuándo aparece.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Contenido',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'El encabezado del anuncio debe tener 255 caracteres o menos.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Apariencia',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'tono de color',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Elija un esquema de color preestablecido o seleccione Color personalizado para elegir el suyo propio.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Use el estilo del foro de cada usuario, elija un esquema de colores preestablecido o seleccione un color personalizado.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Usar el estilo del foro',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Esta vista previa usa el estilo del panel de administración. El anuncio público se muestra con el estilo del foro que usa cada lector.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutral',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Información',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Éxito',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Eliminar permanentemente',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Ancho móvil',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript debe estar habilitado para la vista previa y todas las funciones del editor.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'El anuncio del foro fue eliminado.',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'No se pudo eliminar el anuncio del foro.',
 

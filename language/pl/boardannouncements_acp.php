@@ -42,11 +42,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_SETTINGS'			=> 'Ustawienia ogłoszeń witryny',
 	'BOARD_ANNOUNCEMENTS_SETTINGS_EXPLAIN'	=> 'Tutaj możesz tworzyć i zarządzać ogłoszeniami na swojej witrynie.',
 
-
-
 	'BOARD_ANNOUNCEMENTS_DESC'				=> 'Opis',
-	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis jest zbyt długi. Niektóre znaki specjalne wymagają dodatkowego miejsca.',
 	'BOARD_ANNOUNCEMENTS_DESC_EXPLAIN'		=> 'Krótki opis ogłoszenia. Będzie on widoczny tylko tutaj, w Panelu Administracyjnym, aby ułatwić identyfikację ogłoszenia.',
+	'BOARD_ANNOUNCEMENTS_DESC_TOO_LONG'		=> 'Opis jest zbyt długi. Niektóre znaki specjalne wymagają dodatkowego miejsca.',
 
 	'BOARD_ANNOUNCEMENTS_USERS'				=> 'Kto może widzieć to ogłoszenie',
 	'BOARD_ANNOUNCEMENTS_DISMISS'			=> 'Pozwól użytkownikom na ukrycie tego ogłoszenia',
@@ -55,10 +53,10 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_EVERYONE'			=> 'Wszyscy',
 
 	'BOARD_ANNOUNCEMENTS_BGCOLOR'			=> 'Kolor tła',
+	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wybierz kolor lub wpisz sześcioznakowy kod szesnastkowy. Po wybraniu opcji „Użyj stylu forum” usuń kod, aby użyć koloru tła forum.',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_PICKER'	=> 'Selektor kolorów tła',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_HEX'		=> 'Kod szesnastkowy koloru tła',
 	'BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID'	=> 'Kolor tła musi być sześciocyfrowym szesnastkowym kodem koloru.',
-	'BOARD_ANNOUNCEMENTS_BGCOLOR_EXPLAIN'	=> 'Wybierz kolor tła dla opcji Kolor niestandardowy lub wprowadź sześcioznakowy kod szesnastkowy.',
 
 	'BOARD_ANNOUNCEMENTS_EXPIRY'			=> 'Data wygaśnięcia',
 	'BOARD_ANNOUNCEMENTS_EXPIRY_EXPLAIN'	=> 'Ustaw datę, po której ogłoszenie wygaśnie i zostanie wyłączone. Pozostaw puste, jeśli ogłoszenie ma nie wygasać.',
@@ -78,7 +76,6 @@ $lang = array_merge($lang, array(
 
 	'BOARD_ANNOUNCEMENTS_EMPTY'				=> 'Brak ogłoszeń do wyświetlenia',
 	'BOARD_ANNOUNCEMENTS_ADD'				=> 'Utwórz ogłoszenie',
-
 	'BOARD_ANNOUNCEMENTS_EDIT'				=> 'Edytuj ogłoszenie',
 	'BOARD_ANNOUNCEMENTS_EDITOR_EXPLAIN'	=> 'Skomponuj wiadomość, wybierz odbiorców i kontroluj, kiedy się pojawi.',
 	'BOARD_ANNOUNCEMENTS_CONTENT'			=> 'Treść',
@@ -87,7 +84,9 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_TITLE_TOO_LONG'	=> 'Nagłówek ogłoszenia może mieć maksymalnie 255 znaków.',
 	'BOARD_ANNOUNCEMENTS_APPEARANCE'		=> 'Wygląd',
 	'BOARD_ANNOUNCEMENTS_TONE'				=> 'Ton koloru',
-	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Wybierz gotowy schemat kolorów lub wybierz opcję Kolor niestandardowy, aby wybrać własny.',
+	'BOARD_ANNOUNCEMENTS_TONE_EXPLAIN'		=> 'Użyj stylu forum danego użytkownika, wybierz gotowy schemat kolorów lub ustaw niestandardowy kolor.',
+	'BOARD_ANNOUNCEMENTS_TONE_THEME'		=> 'Użyj stylu forum',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_THEME'		=> 'Ten podgląd korzysta ze stylu panelu administracyjnego. Publiczne ogłoszenie jest wyświetlane w stylu forum używanym przez danego czytelnika.',
 	'BOARD_ANNOUNCEMENTS_TONE_NEUTRAL'		=> 'Neutralny',
 	'BOARD_ANNOUNCEMENTS_TONE_INFO'			=> 'Informacja',
 	'BOARD_ANNOUNCEMENTS_TONE_SUCCESS'		=> 'Sukces',
@@ -140,6 +139,7 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Usuń trwale',
 	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Szerokość mobilna',
 	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript musi być włączony, aby korzystać z podglądu i pełnej funkcjonalności edytora.',
+
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'Ogłoszenie witryny zostało usunięte',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'Nie udało się usunąć ogłoszenia witryny',
 
