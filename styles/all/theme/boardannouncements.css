@@ -63,15 +63,27 @@
 	line-height: 1.4;
 }
 
-.phpbb-announcement--theme-color .phpbb-announcement__title,
-.phpbb-announcement--theme-color .phpbb-announcement__message a {
+.phpbb-announcement--theme-color .phpbb-announcement__title {
 	color: inherit;
 }
 
-.phpbb-announcement--theme-color .phpbb-announcement__message a {
+/* Keep BBCode blocks on the same background as their inherited text. */
+:is(.phpbb-announcement--custom, .phpbb-announcement--theme-color) .phpbb-announcement__message :is(blockquote, blockquote cite, .codebox, .codebox :is(p, pre, code)) {
+	background-color: transparent;
+	color: inherit;
+}
+
+:is(.phpbb-announcement--custom, .phpbb-announcement--theme-color) .phpbb-announcement__message :is(blockquote, .codebox, .codebox p) {
+	border-color: currentColor;
+	border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.phpbb-announcement--theme-color .phpbb-announcement__message a,
+.phpbb-announcement--custom .phpbb-announcement__message :is(blockquote, .codebox) a {
+	text-decoration: underline;
 	background-color: transparent;
 	border-bottom-color: transparent;
-	text-decoration: underline;
+	color: inherit;
 }
 
 .phpbb-announcement__message > :first-child {
