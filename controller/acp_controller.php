@@ -20,6 +20,7 @@ use phpbb\group\helper as group_helper;
 use phpbb\json_response;
 use phpbb\language\language;
 use phpbb\log\log;
+use phpbb\pagination;
 use phpbb\request\request;
 use phpbb\template\template;
 use phpbb\user;
@@ -31,6 +32,8 @@ class acp_controller
 
 	/** Maximum displayed length when announcement content supplies the label. */
 	protected const CONTENT_LABEL_MAX_LENGTH = 20;
+
+	protected const ANNOUNCEMENTS_PER_PAGE = 10;
 
 	/** @var manager */
 	protected $manager;
@@ -62,6 +65,9 @@ class acp_controller
 	/** @var user */
 	protected $user;
 
+	/** @var pagination */
+	protected $pagination;
+
 	/** @var string */
 	protected $phpbb_root_path;
 
@@ -84,10 +90,11 @@ class acp_controller
 	 * @param request $request
 	 * @param template $template
 	 * @param user $user
+	 * @param pagination $pagination
 	 * @param $phpbb_root_path
 	 * @param $php_ext
 	 */
-	public function __construct(manager $manager, driver_interface $db, config $config, group_helper $group_helper, helper $controller_helper, language $language, log $log, request $request, template $template, user $user, $phpbb_root_path, $php_ext)
+	public function __construct(manager $manager, driver_interface $db, config $config, group_helper $group_helper, helper $controller_helper, language $language, log $log, request $request, template $template, user $user, pagination $pagination, $phpbb_root_path, $php_ext)
 	{
 		$this->manager = $manager;
 		$this->db = $db;
@@ -99,6 +106,7 @@ class acp_controller
 		$this->request = $request;
 		$this->template = $template;
 		$this->user = $user;
+		$this->pagination = $pagination;
 		$this->phpbb_root_path = $phpbb_root_path;
 		$this->php_ext = $php_ext;
 
@@ -168,6 +176,7 @@ class acp_controller
 		$announcement_defaults = $this->announcement_defaults();
 		$last_index = count($announcements) - 1;
 		$filters_active = $status_filter !== ext::STATUS_ALL || $query !== '';
+		$matches = [];
 		foreach ($announcements as $index => $row)
 		{
 			$row += $announcement_defaults;
@@ -176,17 +185,41 @@ class acp_controller
 			{
 				continue;
 			}
-			$search_text = $this->decode_stored_text(implode(' ', [
-				$row['announcement_description'],
-				$row['announcement_title'],
-				$row['announcement_text'],
-			]));
-			$search_text = utf8_strtolower($search_text);
-			if ($normalized_query !== '' && strpos($search_text, $normalized_query) === false)
+			if ($normalized_query !== '')
 			{
-				continue;
+				$search_text = $this->decode_stored_text(implode(' ', [
+					$row['announcement_description'],
+					$row['announcement_title'],
+					$row['announcement_text'],
+				]));
+				if (strpos(utf8_strtolower($search_text), $normalized_query) === false)
+				{
+					continue;
+				}
 			}
+			$matches[$index] = [$row, $status];
+		}
 
+		$total = count($matches);
+		$start = (int) $this->pagination->validate_start($this->request->variable('start', 0), self::ANNOUNCEMENTS_PER_PAGE, $total);
+		$start -= $start % self::ANNOUNCEMENTS_PER_PAGE;
+		if ($total > self::ANNOUNCEMENTS_PER_PAGE)
+		{
+			$pagination_url = $this->u_action;
+			if ($status_filter !== ext::STATUS_ALL)
+			{
+				$pagination_url .= '&amp;status=' . rawurlencode($status_filter);
+			}
+			if ($query !== '')
+			{
+				$pagination_url .= '&amp;q=' . rawurlencode(htmlspecialchars_decode($query, ENT_COMPAT));
+			}
+			$this->pagination->generate_template_pagination($pagination_url, 'pagination', 'start', $total, self::ANNOUNCEMENTS_PER_PAGE, $start);
+		}
+
+		$move_url = $this->u_action . ($start ? '&amp;start=' . $start : '') . '&amp;action=move';
+		foreach (array_slice($matches, $start, self::ANNOUNCEMENTS_PER_PAGE, true) as $index => [$row, $status])
+		{
 			$this->template->assign_block_vars('announcements' , [
 				'ID'           => $row['announcement_id'],
 				'DESCRIPTION'  => $this->get_announcement_label($row),
@@ -208,8 +241,8 @@ class acp_controller
 				'U_ARCHIVE'    => $this->u_action . '&amp;action=archive&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('archive' . $row['announcement_id']),
 				'U_RESET'      => $this->u_action . '&amp;action=reset&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('reset' . $row['announcement_id']),
 				'U_DUPLICATE'  => $this->u_action . '&amp;action=duplicate&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('duplicate' . $row['announcement_id']),
-				'U_MOVE_UP'    => $this->u_action . '&amp;action=move&amp;id=' . $row['announcement_id'] . '&amp;dir=up&amp;hash=' . generate_link_hash('up' . $row['announcement_id']),
-				'U_MOVE_DOWN'  => $this->u_action . '&amp;action=move&amp;id=' . $row['announcement_id'] . '&amp;dir=down&amp;hash=' . generate_link_hash('down' . $row['announcement_id']),
+				'U_MOVE_UP'    => $move_url . '&amp;id=' . $row['announcement_id'] . '&amp;dir=up&amp;hash=' . generate_link_hash('up' . $row['announcement_id']),
+				'U_MOVE_DOWN'  => $move_url . '&amp;id=' . $row['announcement_id'] . '&amp;dir=down&amp;hash=' . generate_link_hash('down' . $row['announcement_id']),
 			]);
 		}
 

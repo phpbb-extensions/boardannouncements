@@ -150,6 +150,7 @@ class acp_controller_test extends \phpbb_test_case
 			$this->request,
 			$this->template,
 			$this->user,
+			new \phpbb\pagination($this->template, $this->user, $this->controller_helper, $GLOBALS['phpbb_dispatcher']),
 			$this->root_path,
 			$this->php_ext
 		);
@@ -212,6 +213,7 @@ class acp_controller_test extends \phpbb_test_case
 				$this->request,
 				$this->template,
 				$this->user,
+				new \phpbb\pagination($this->template, $this->user, $this->controller_helper, $GLOBALS['phpbb_dispatcher']),
 				$this->root_path,
 				$this->php_ext
 			])
@@ -314,15 +316,73 @@ class acp_controller_test extends \phpbb_test_case
 					&& !$data['S_FILTERS_ACTIVE'];
 			}));
 
-		$this->request->expects(self::exactly(3))
+		$this->request->expects(self::exactly(4))
 			->method('variable')
 			->willReturnMap([
 				['action', '', false, \phpbb\request\request_interface::REQUEST, ''],
 				['status', ext::STATUS_ALL, false, \phpbb\request\request_interface::REQUEST, ext::STATUS_ALL],
 				['q', '', true, \phpbb\request\request_interface::REQUEST, ''],
+				['start', 0, false, \phpbb\request\request_interface::REQUEST, 0],
 			]);
 
 		$controller->mode_manage();
+	}
+
+	/**
+	 * Verify filtering precedes pagination and only global endpoints prevent reordering.
+	 *
+	 * @dataProvider pagination_data
+	 */
+	public function test_list_announcements_paginates($status, $query, $requested_start, $expected_ids, $total_pages)
+	{
+		$rows = [];
+		for ($id = 1; $id <= 23; $id++)
+		{
+			$rows[] = [
+				'announcement_id' => $id,
+				'announcement_description' => $id % 2 ? 'Test &amp; news' : 'Update',
+				'announcement_enabled' => $id !== 1,
+				'announcement_state' => ext::STATUS_PUBLISHED,
+			];
+		}
+		$this->manager->method('get_announcements')->willReturn($rows);
+		$this->request->method('variable')->willReturnCallback(function ($name, $default) use ($status, $query, $requested_start) {
+			return ['status' => $status, 'q' => $query, 'start' => $requested_start][$name] ?? $default;
+		});
+
+		$displayed = $links = [];
+		$this->template->method('assign_block_vars')->willReturnCallback(function ($block, $data) use (&$displayed, &$links) {
+			if ($block === 'announcements')
+			{
+				$displayed[] = $data;
+			}
+			if ($block === 'pagination')
+			{
+				$links[] = $data;
+			}
+		});
+		$this->get_controller()->mode_manage();
+
+		self::assertSame($expected_ids, array_column($displayed, 'ID'));
+		self::assertEquals($total_pages, max(array_column($links, 'PAGE_NUMBER')));
+		self::assertSame($status !== ext::STATUS_ALL, $displayed[0]['S_MOVE_UP_DISABLED']);
+		self::assertTrue(end($displayed)['S_MOVE_DOWN_DISABLED']);
+		if ($status === ext::STATUS_ALL)
+		{
+			self::assertStringContainsString('&amp;start=20&amp;action=move', $displayed[0]['U_MOVE_UP']);
+		}
+		else
+		{
+			self::assertStringContainsString('&amp;status=active&amp;q=Test%20%26%20news', $links[0]['PAGE_URL']);
+		}
+	}
+
+	public function pagination_data()
+	{
+		return [
+			'last page after list shrinks' => [ext::STATUS_ALL, '', 30, [21, 22, 23], 3],
+			'filtered second page' => [ext::STATUS_ACTIVE, 'Test &amp; news', 10, [23], 2],
+		];
 	}
 
 	/**

@@ -53,6 +53,7 @@ services:
             - '@request'
             - '@template'
             - '@user'
+            - '@pagination'
             - '%core.root_path%'
             - '%core.php_ext%'
 

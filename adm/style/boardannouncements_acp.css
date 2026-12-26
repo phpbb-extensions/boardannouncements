@@ -291,6 +291,44 @@ label.ba-filter-field {
 	overflow-x: auto;
 }
 
+
+.ba-table-pagination {
+	align-items: center;
+	background: var(--ba-admin-surface-alt);
+	border-top: 1px solid var(--ba-admin-border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	padding: 10px 12px;
+}
+
+.ba-table-pagination > a {
+	color: var(--ba-admin-accent-dark);
+	font-size: 12px;
+}
+
+.ba-page-links {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.ba-page-links .ba-button {
+	box-sizing: border-box;
+	min-width: 34px;
+	padding-inline: 8px;
+}
+
+.ba-page-links [aria-current="page"] {
+	cursor: default;
+}
+
+.ba-page-ellipsis {
+	padding-inline: 4px;
+}
+
 .ba-table {
 	border: 0;
 	border-collapse: collapse;
