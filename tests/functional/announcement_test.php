@@ -729,6 +729,23 @@ class announcement_test extends \phpbb_functional_test_case
 		$crawler = self::request('GET', $this->get_acp_page() . '&status=draft&start=10&q=' . rawurlencode($query));
 		self::assertSame($this->lang('MARK_ALL'), $crawler->filter('[data-ba-select-all]')->attr('title'));
 		self::assertCount(1, $crawler->filter('.ba-announcement-name'));
+
+		$crawler = self::$client->click($crawler->filter('.ba-announcement-name')->link());
+		$crawler = self::$client->click($crawler->selectLink($this->lang('CANCEL'))->link());
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+
+		$crawler = self::$client->click($crawler->filter('.ba-announcement-name')->link());
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$description = $query . ' edited';
+		$crawler = self::submit($form, ['board_announcements_description' => $description]);
+		$crawler = self::$client->click($crawler->filter('.successbox a')->link());
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+		self::assertSame($description, $crawler->filter('.ba-announcement-name')->text());
+
 		$form = $crawler->filter('form.ba-list-card')->form();
 		$values = $form->getPhpValues();
 		$values['announcement_ids'] = [$crawler->filter('input[name="announcement_ids[]"]')->attr('value')];

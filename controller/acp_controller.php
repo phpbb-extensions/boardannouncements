@@ -166,46 +166,34 @@ class acp_controller
 	{
 		[$status_filter, $query] = $this->get_list_filters();
 		$start = $this->request->variable('start', 0);
+		$start = max(0, $start - $start % self::ANNOUNCEMENTS_PER_PAGE);
 
-		$announcements = array_values($this->manager->get_announcements());
-		$last_index = count($announcements) - 1;
 		$filters_active = $status_filter !== ext::STATUS_ALL || $query !== '';
-		$matches = $this->get_list_matches($announcements, $status_filter, $query);
+		$matches = iterator_to_array($this->get_list_matches($status_filter, $query), false);
 		$total = count($matches);
 		$start = (int) $this->pagination->validate_start($start, self::ANNOUNCEMENTS_PER_PAGE, $total);
-		$start -= $start % self::ANNOUNCEMENTS_PER_PAGE;
 		if ($total > self::ANNOUNCEMENTS_PER_PAGE)
 		{
 			$pagination_url = $this->get_list_url($status_filter, $query);
 			$this->pagination->generate_template_pagination($pagination_url, 'pagination', 'start', $total, self::ANNOUNCEMENTS_PER_PAGE, $start);
 		}
 
-		$move_url = $this->u_action . ($start ? '&amp;start=' . $start : '') . '&amp;action=move';
-		foreach (array_slice($matches, $start, self::ANNOUNCEMENTS_PER_PAGE, true) as $index => [$row, $status])
+		$list_url = $this->get_list_url($status_filter, $query, $start);
+		$move_url = $this->get_list_url(ext::STATUS_ALL, '', $start) . '&amp;action=move';
+		foreach (array_slice($matches, $start, self::ANNOUNCEMENTS_PER_PAGE) as $offset => [$row, $status])
 		{
-			$this->template->assign_block_vars('announcements' , [
-				'ID'           => $row['announcement_id'],
-				'DESCRIPTION'  => $this->get_announcement_label($row),
-				'STATUS'       => $status,
-				'TONE'         => $row['announcement_tone'],
-				'USERS'        => $row['announcement_users'],
-				'CREATED_DATE' => $row['announcement_timestamp'] ? $this->user->format_date($row['announcement_timestamp'], ext::DATE_FORMAT) : '',
-				'START_DATE'   => $row['announcement_start'] ? $this->user->format_date($row['announcement_start'], ext::DATE_FORMAT) : '',
-				'EXPIRY_DATE'  => $row['announcement_expiry'] ? $this->user->format_date($row['announcement_expiry'], ext::DATE_FORMAT) : '',
-				'S_EXPIRED'    => $status === ext::STATUS_EXPIRED,
-				'S_ENABLED'    => $status === ext::STATUS_ACTIVE || $status === ext::STATUS_SCHEDULED,
-				'S_ARCHIVED'   => $status === ext::STATUS_ARCHIVED,
-				'S_CAN_SHOW_AGAIN' => $this->can_show_again($row),
-				'LOCATIONS'    => $this->manager->decode_json($row['announcement_locations']),
+			$id = $row['announcement_id'];
+			$index = $start + $offset;
+			$this->template->assign_block_vars('announcements', $this->get_list_row($row, $status) + [
 				'S_MOVE_UP_DISABLED' => $filters_active || $index === 0,
-				'S_MOVE_DOWN_DISABLED' => $filters_active || $index === $last_index,
-				'U_EDIT'       => $this->u_action . '&amp;action=add&amp;id=' . $row['announcement_id'],
-				'U_DELETE'     => $this->u_action . '&amp;action=delete&amp;id=' . $row['announcement_id'],
-				'U_ARCHIVE'    => $this->u_action . '&amp;action=archive&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('archive' . $row['announcement_id']),
-				'U_RESET'      => $this->u_action . '&amp;action=reset&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('reset' . $row['announcement_id']),
-				'U_DUPLICATE'  => $this->u_action . '&amp;action=duplicate&amp;id=' . $row['announcement_id'] . '&amp;hash=' . generate_link_hash('duplicate' . $row['announcement_id']),
-				'U_MOVE_UP'    => $move_url . '&amp;id=' . $row['announcement_id'] . '&amp;dir=up&amp;hash=' . generate_link_hash('up' . $row['announcement_id']),
-				'U_MOVE_DOWN'  => $move_url . '&amp;id=' . $row['announcement_id'] . '&amp;dir=down&amp;hash=' . generate_link_hash('down' . $row['announcement_id']),
+				'S_MOVE_DOWN_DISABLED' => $filters_active || $index === $total - 1,
+				'U_EDIT'       => $list_url . '&amp;action=add&amp;id=' . $id,
+				'U_DELETE'     => $this->u_action . '&amp;action=delete&amp;id=' . $id,
+				'U_ARCHIVE'    => $this->u_action . '&amp;action=archive&amp;id=' . $id . '&amp;hash=' . generate_link_hash('archive' . $id),
+				'U_RESET'      => $this->u_action . '&amp;action=reset&amp;id=' . $id . '&amp;hash=' . generate_link_hash('reset' . $id),
+				'U_DUPLICATE'  => $this->u_action . '&amp;action=duplicate&amp;id=' . $id . '&amp;hash=' . generate_link_hash('duplicate' . $id),
+				'U_MOVE_UP'    => $move_url . '&amp;id=' . $id . '&amp;dir=up&amp;hash=' . generate_link_hash('up' . $id),
+				'U_MOVE_DOWN'  => $move_url . '&amp;id=' . $id . '&amp;dir=down&amp;hash=' . generate_link_hash('down' . $id),
 			]);
 		}
 
@@ -224,19 +212,43 @@ class acp_controller
 	}
 
 	/**
-	 * Filter announcements in display order while preserving their original keys.
+	 * Extract the metadata needed to display an announcement in the ACP list.
 	 *
-	 * @param array $announcements Announcement rows in display order
+	 * @param array $row Announcement data
+	 * @param string $status Display status
+	 * @return array Template fields for the list row
+	 */
+	private function get_list_row(array $row, string $status): array
+	{
+		return [
+			'ID'           => $row['announcement_id'],
+			'DESCRIPTION'  => $this->get_announcement_label($row),
+			'STATUS'       => $status,
+			'TONE'         => $row['announcement_tone'],
+			'USERS'        => $row['announcement_users'],
+			'CREATED_DATE' => $row['announcement_timestamp'] ? $this->user->format_date($row['announcement_timestamp'], ext::DATE_FORMAT) : '',
+			'START_DATE'   => $row['announcement_start'] ? $this->user->format_date($row['announcement_start'], ext::DATE_FORMAT) : '',
+			'EXPIRY_DATE'  => $row['announcement_expiry'] ? $this->user->format_date($row['announcement_expiry'], ext::DATE_FORMAT) : '',
+			'S_EXPIRED'    => $status === ext::STATUS_EXPIRED,
+			'S_ENABLED'    => $status === ext::STATUS_ACTIVE || $status === ext::STATUS_SCHEDULED,
+			'S_ARCHIVED'   => $status === ext::STATUS_ARCHIVED,
+			'S_CAN_SHOW_AGAIN' => $this->can_show_again($row),
+			'LOCATIONS'    => $this->manager->decode_json($row['announcement_locations']),
+		];
+	}
+
+	/**
+	 * Yield matching announcements in manual order.
+	 *
 	 * @param string $status_filter Display status to match, or all statuses
 	 * @param string $query Request-escaped search text
-	 * @return array<int, array{0: array, 1: string}> Matching rows and their display statuses
+	 * @return \Generator<int, array{0: array, 1: string}> Matching rows and their display statuses
 	 */
-	private function get_list_matches(array $announcements, string $status_filter, string $query): array
+	private function get_list_matches(string $status_filter, string $query): \Generator
 	{
 		$normalized_query = utf8_strtolower($this->decode_stored_text($query));
 		$announcement_defaults = $this->announcement_defaults();
-		$matches = [];
-		foreach ($announcements as $index => $row)
+		foreach ($this->manager->get_announcements() as $row)
 		{
 			$row += $announcement_defaults;
 			$status = $this->get_status($row);
@@ -256,9 +268,8 @@ class acp_controller
 					continue;
 				}
 			}
-			$matches[$index] = [$row, $status];
+			yield [$row, $status];
 		}
-		return $matches;
 	}
 
 	/**
@@ -323,6 +334,7 @@ class acp_controller
 		// Get board announcement data from the database if it already exists
 		$data = array_replace($this->announcement_defaults(), $this->manager->announcement_columns());
 		$id = $this->request->variable('id', 0);
+		$list_url = $this->u_action;
 		if ($id)
 		{
 			$stored_data = $this->manager->get_announcement($id);
@@ -332,6 +344,8 @@ class acp_controller
 				$this->error('BOARD_ANNOUNCEMENTS_INVALID_ITEM');
 			}
 			$data = array_replace($data, $stored_data);
+			[$status, $query] = $this->get_list_filters();
+			$list_url = $this->get_list_url($status, $query, $this->request->variable('start', 0));
 		}
 		if ($data['announcement_bgcolor'] !== '' && $data['announcement_tone'] !== ext::TONE_THEME)
 		{
@@ -495,7 +509,7 @@ class acp_controller
 				}
 
 				// Output message to user for the announcement update
-				$this->success('BOARD_ANNOUNCEMENTS_UPDATED');
+				$this->success('BOARD_ANNOUNCEMENTS_UPDATED', $list_url);
 			}
 		}
 
@@ -554,8 +568,8 @@ class acp_controller
 			'START_DATE_PLACEHOLDER' => $this->user->format_date(time(), ext::DATE_FORMAT),
 			'EXPIRY_DATE_PLACEHOLDER' => $this->user->format_date(time() + 7 * 86400, ext::DATE_FORMAT),
 
-			'U_BACK'				=> $this->u_action,
-			'U_ACTION'				=> $this->u_action . '&amp;action=add' . ($id ? '&amp;id=' . (int) $id : ''),
+			'U_BACK'				=> $list_url,
+			'U_ACTION'				=> $list_url . '&amp;action=add' . ($id ? '&amp;id=' . (int) $id : ''),
 		]);
 
 		// Build custom bbcodes array
@@ -789,7 +803,7 @@ class acp_controller
 			? $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_' . strtoupper($bulk_action), $changed)
 			: $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_UNCHANGED');
 		if ($changed && ($status !== ext::STATUS_ALL || $start > 0)
-			&& !$this->get_list_matches($this->manager->get_announcements(), $status, $query))
+			&& !$this->get_list_matches($status, $query)->valid())
 		{
 			if ($status !== ext::STATUS_ALL)
 			{
@@ -892,8 +906,7 @@ class acp_controller
 
 		[$status, $query] = $this->get_list_filters();
 		$start = $this->request->variable('start', 0);
-		$matches = $this->get_list_matches($this->manager->get_announcements(), $status, $query);
-		foreach (array_values($matches) as $position => [$row])
+		foreach ($this->get_list_matches($status, $query) as $position => [$row])
 		{
 			if ((int) $row['announcement_id'] === $id)
 			{
@@ -935,11 +948,12 @@ class acp_controller
 	 * Print success message.
 	 *
 	 * @param	string	$msg	Message lang key
+	 * @param string|null $return_url ACP list URL for the back link
 	 * @return void
 	 */
-	protected function success($msg)
+	protected function success($msg, ?string $return_url = null)
 	{
-		trigger_error($this->language->lang($msg) . adm_back_link($this->u_action));
+		trigger_error($this->language->lang($msg) . adm_back_link($return_url ?? $this->u_action));
 	}
 
 	/**

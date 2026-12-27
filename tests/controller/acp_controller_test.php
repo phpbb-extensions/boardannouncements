@@ -905,11 +905,11 @@ class acp_controller_test extends \phpbb_test_case
 				->method('add');
 		}
 
-		$this->request
-			->expects(self::exactly(2))
+		$this->request->expects(self::exactly($id && !$missing_announcement ? 5 : 2))
 			->method('variable')
-			->withConsecutive(['action', ''], ['id', 0])
-			->willReturnOnConsecutiveCalls('add', $id);
+			->willReturnCallback(static function ($name, $default) use ($id) {
+				return ['action' => 'add', 'id' => $id][$name] ?? $default;
+			});
 
 		$this->request
 			->expects($missing_announcement ? self::never() : self::once())
