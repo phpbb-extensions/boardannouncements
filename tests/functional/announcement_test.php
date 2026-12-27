@@ -89,6 +89,7 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertSame('color', $crawler->filter('#board_announcements_bgcolor_picker')->attr('type'));
 		self::assertSame('#e8f1fa', $crawler->filter('#board_announcements_bgcolor_picker')->attr('value'));
 		self::assertNull($crawler->filter('#board_announcements_bgcolor')->attr('pattern'));
+		self::assertNull($crawler->filter('#board_announcements_bgcolor')->attr('maxlength'));
 		self::assertCount(1, $crawler->filter('[data-ba-custom-color].is-disabled[aria-disabled="true"]'));
 		self::assertCount(2, $crawler->filter('#board_announcements_bgcolor_picker[disabled], #board_announcements_bgcolor[disabled]'));
 		self::assertSame('', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
@@ -657,7 +658,7 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="custom"]:selected'));
 		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
 		$form->setValues(['board_announcements_tone' => ext::TONE_THEME]);
-		$crawler = self::submit($form);
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => '#329a62']);
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_UPDATED', $crawler->text());
 
 		$crawler = self::request('GET', $this->get_acp_page('add', $id));
@@ -668,6 +669,11 @@ class announcement_test extends \phpbb_functional_test_case
 		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
 		$crawler = self::submit($form, ['board_announcements_bgcolor' => 'xyzxyz']);
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID', $crawler->text());
+
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => '#11223344']);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID', $crawler->text());
+		self::assertSame('11223344', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
 
 		$crawler = self::request('GET', 'index.php');
 		$announcement = $crawler->filter('#phpbb_announcement_' . $id . '.phpbb-announcement--theme.panel');
