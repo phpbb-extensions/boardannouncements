@@ -25,6 +25,12 @@ class acp_controller_test extends \phpbb_test_case
 	/** @var array A return value for make_forum_select() */
 	public static $forum_options = [];
 
+	/** @var string|null URL passed to redirect() */
+	public static $redirect_url;
+
+	/** @var bool Whether the ACP move test captures redirects */
+	public static $capture_redirect = false;
+
 	/** @var \PHPUnit\Framework\MockObject\MockObject|\phpbb\boardannouncements\manager\manager */
 	protected $manager;
 
@@ -76,6 +82,7 @@ class acp_controller_test extends \phpbb_test_case
 		self::$confirm = true;
 		self::$valid_form = false;
 		self::$forum_options = [];
+		self::$redirect_url = null;
 
 		global $cache, $phpbb_container, $phpbb_dispatcher, $user, $phpbb_root_path, $phpEx;
 
@@ -332,6 +339,11 @@ class acp_controller_test extends \phpbb_test_case
 	 * Verify filtering precedes pagination and only global endpoints prevent reordering.
 	 *
 	 * @dataProvider pagination_data
+	 * @param string $status Display status filter
+	 * @param string $query Request-escaped search text
+	 * @param int $requested_start Requested page offset
+	 * @param array $expected_ids Announcement IDs expected on the page
+	 * @param int $total_pages Expected number of pages
 	 */
 	public function test_list_announcements_paginates($status, $query, $requested_start, $expected_ids, $total_pages)
 	{
@@ -377,6 +389,11 @@ class acp_controller_test extends \phpbb_test_case
 		}
 	}
 
+	/**
+	 * Data for test_list_announcements_paginates().
+	 *
+	 * @return array
+	 */
 	public function pagination_data()
 	{
 		return [
@@ -1447,11 +1464,12 @@ class acp_controller_test extends \phpbb_test_case
 	/**
 	 * @dataProvider bulk_state_action_data
 	 */
-	public function test_bulk_state_action($action, $expected_state, $expected_enabled)
+	public function test_bulk_state_action($action, $expected_state)
 	{
 		self::$valid_form = true;
 		$controller = $this->get_controller();
-		$this->setExpectedTriggerError(E_USER_NOTICE, 'BOARD_ANNOUNCEMENTS_BULK_UPDATED');
+		$this->language->add_lang('boardannouncements_acp', 'phpbb/boardannouncements');
+		$this->setExpectedTriggerError(E_USER_NOTICE, $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_' . strtoupper($action), 1));
 		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) use ($action) {
 			return [
 				'action' => 'bulk',
@@ -1459,15 +1477,9 @@ class acp_controller_test extends \phpbb_test_case
 				'bulk_action' => $action,
 			][$name] ?? $default;
 		});
-		$this->manager->expects(self::exactly(2))->method('update_announcement')
-			->withConsecutive(
-				[3, self::callback(static function ($data) use ($expected_state, $expected_enabled) {
-					return $data['announcement_state'] === $expected_state && $data['announcement_enabled'] === $expected_enabled && $data['announcement_updated_by'] === 2;
-				})],
-				[5, self::callback(static function ($data) use ($expected_state, $expected_enabled) {
-					return $data['announcement_state'] === $expected_state && $data['announcement_enabled'] === $expected_enabled && $data['announcement_updated_by'] === 2;
-				})]
-			);
+		$this->manager->expects(self::exactly(2))->method('update_announcement_status')
+			->withConsecutive([3, $expected_state, 2], [5, $expected_state, 2])
+			->willReturnOnConsecutiveCalls(true, false);
 
 		$controller->mode_manage();
 	}
@@ -1475,9 +1487,9 @@ class acp_controller_test extends \phpbb_test_case
 	public function bulk_state_action_data()
 	{
 		return [
-			'publish' => ['publish', ext::STATUS_PUBLISHED, true],
-			'draft' => ['draft', ext::STATUS_DRAFT, false],
-			'archive' => ['archive', ext::STATUS_ARCHIVED, false],
+			'publish' => ['publish', ext::STATUS_PUBLISHED],
+			'draft' => ['draft', ext::STATUS_DRAFT],
+			'archive' => ['archive', ext::STATUS_ARCHIVED],
 		];
 	}
 
@@ -1486,7 +1498,7 @@ class acp_controller_test extends \phpbb_test_case
 		self::$valid_form = true;
 		self::$confirm = true;
 		$controller = $this->get_controller();
-		$this->setExpectedTriggerError(E_USER_NOTICE, 'BOARD_ANNOUNCEMENTS_BULK_UPDATED');
+		$this->setExpectedTriggerError(E_USER_NOTICE, 'BOARD_ANNOUNCEMENTS_BULK_DELETE');
 		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) {
 			return ['action' => 'bulk', 'announcement_ids' => [3, 5], 'bulk_action' => 'delete'][$name] ?? $default;
 		});
@@ -1511,7 +1523,7 @@ class acp_controller_test extends \phpbb_test_case
 		self::$valid_form = true;
 		self::$confirm = true;
 		$controller = $this->get_controller();
-		$this->setExpectedTriggerError(E_USER_NOTICE, 'BOARD_ANNOUNCEMENTS_BULK_UPDATED');
+		$this->setExpectedTriggerError(E_USER_NOTICE, 'BOARD_ANNOUNCEMENTS_BULK_DELETE');
 		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) {
 			return ['action' => 'bulk', 'announcement_ids' => [3, 5, 7], 'bulk_action' => 'delete'][$name] ?? $default;
 		});
@@ -1578,6 +1590,7 @@ class acp_controller_test extends \phpbb_test_case
 			return ['action' => 'bulk', 'announcement_ids' => $ids, 'bulk_action' => $action][$name] ?? $default;
 		});
 		$this->manager->expects(self::never())->method('update_announcement');
+		$this->manager->expects(self::never())->method('update_announcement_status');
 		$this->manager->expects(self::never())->method('delete_announcement');
 
 		$controller->mode_manage();
@@ -1768,9 +1781,23 @@ class acp_controller_test extends \phpbb_test_case
 
 		$this->manager->expects($valid && !$error && !$is_ajax ? self::once() : self::never())
 			->method('get_announcements')
-			->willReturn([]);
+			->willReturn(array_map(static function ($announcement_id) {
+				return ['announcement_id' => $announcement_id];
+			}, [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 2]));
 
-		$controller->mode_manage();
+		self::$capture_redirect = true;
+		try
+		{
+			$controller->mode_manage();
+		}
+		finally
+		{
+			self::$capture_redirect = false;
+		}
+		if ($valid && !$error && !$is_ajax)
+		{
+			self::assertSame($this->u_action . ($dir === 'down' ? '&amp;start=10' : ''), self::$redirect_url);
+		}
 	}
 
 	/**
@@ -1856,6 +1883,22 @@ function confirm_box()
  */
 function adm_back_link()
 {
+}
+
+/**
+ * Capture redirect destinations in the ACP move test.
+ *
+ * @param string $url Redirect destination
+ * @return void
+ */
+function redirect($url)
+{
+	if (acp_controller_test::$capture_redirect)
+	{
+		acp_controller_test::$redirect_url = $url;
+		return;
+	}
+	\redirect($url);
 }
 
 /**

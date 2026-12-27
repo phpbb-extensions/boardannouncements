@@ -54,7 +54,7 @@
 			<table class="ba-table board-announcements-list not-responsive">
 				<thead>
 					<tr>
-						<th class="ba-select-cell"><label><input type="checkbox" data-ba-select-all><span class="sr-only">{{ lang('MARK_ALL') }}</span></label></th>
+						<th class="ba-select-cell"><label><input type="checkbox" data-ba-select-all title="{{ lang('MARK_ALL')|e('html_attr') }}"><span class="sr-only">{{ lang('MARK_ALL') }}</span></label></th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_TH_DESCRIPTION') }}</th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_STATUS') }}</th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_TH_SHOW_TO') }}</th>
@@ -110,6 +110,9 @@
 				<option value="delete">{{ lang('BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY') }}</option>
 			</select>
 			<input type="hidden" name="action" value="bulk">
+			<input type="hidden" name="status" value="{{ S_STATUS_FILTER }}">
+			<input type="hidden" name="q" value="{{ S_SEARCH_QUERY }}">
+			<input type="hidden" name="start" value="{{ S_LIST_START }}">
 			<button type="submit" class="ba-button ba-button-secondary">{{ lang('SUBMIT') }}</button>
 			{{ S_FORM_TOKEN }}
 		</div>

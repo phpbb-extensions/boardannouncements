@@ -689,6 +689,84 @@ class announcement_test extends \phpbb_functional_test_case
 	}
 
 	/**
+	 * Verify move redirects and bulk action return links across paginated results.
+	 */
+	public function test_acp_pagination_preserves_action_context()
+	{
+		$this->login();
+		$this->admin_login();
+
+		$query = 'Pagination & "bulk" fixture';
+		for ($index = 1; $index <= 11; $index++)
+		{
+			$this->create_announcement([
+				'board_announcements_description' => $query . ' ' . $index,
+				'board_announcements_state' => ext::STATUS_DRAFT,
+			]);
+		}
+
+		$crawler = self::request('GET', $this->get_acp_page() . '&start=10');
+		$row = $crawler->filter('.ba-table tbody tr')->first();
+		$id = $row->filter('input[name="announcement_ids[]"]')->attr('value');
+		$crawler = self::$client->click($row->filter('a[href*="dir=up"]')->link());
+		self::assertSame('1', $crawler->filter('[aria-current="page"]')->text());
+		$row = $crawler->filter('.ba-table tbody tr')->last();
+		self::assertSame($id, $row->filter('input[name="announcement_ids[]"]')->attr('value'));
+		$crawler = self::$client->click($row->filter('a[href*="dir=down"]')->link());
+		parse_str(parse_url(self::$client->getRequest()->getUri(), PHP_URL_QUERY), $move_params);
+		self::assertArrayNotHasKey('action', $move_params);
+		self::assertSame('10', $move_params['start']);
+		$crawler = self::$client->reload();
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+		self::assertSame($id, $crawler->filter('.ba-table tbody tr')->first()->filter('input[name="announcement_ids[]"]')->attr('value'));
+
+		$crawler = self::request('GET', $this->get_acp_page() . '&status=draft&start=10&q=' . rawurlencode($query));
+		self::assertSame($this->lang('MARK_ALL'), $crawler->filter('[data-ba-select-all]')->attr('title'));
+		self::assertCount(1, $crawler->filter('.ba-announcement-name'));
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = [$crawler->filter('input[name="announcement_ids[]"]')->attr('value')];
+		$values['bulk_action'] = 'delete';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$crawler = self::submit($crawler->selectButton($this->lang('YES'))->form());
+		self::assertStringContainsString('Deleted 1 announcement.', $crawler->filter('.successbox')->text());
+		$back = $crawler->filter('.successbox a')->link();
+		parse_str(parse_url($back->getUri(), PHP_URL_QUERY), $return_params);
+		self::assertSame($query, $return_params['q']);
+		self::assertSame(ext::STATUS_DRAFT, $return_params['status']);
+		self::assertSame('10', $return_params['start']);
+		$crawler = self::$client->click($back);
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertCount(10, $crawler->filter('.ba-announcement-name'));
+
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = $crawler->filter('input[name="announcement_ids[]"]')->extract(['value']);
+		$values['bulk_action'] = 'archive';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$success = $crawler->filter('.successbox');
+		self::assertStringContainsString('Archived 10 announcements.', $success->text());
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BULK_FILTER_RESET', $success->text());
+		$back = $success->filter('a')->link();
+		parse_str(parse_url($back->getUri(), PHP_URL_QUERY), $return_params);
+		self::assertSame($query, $return_params['q']);
+		self::assertArrayNotHasKey('status', $return_params);
+		self::assertArrayNotHasKey('start', $return_params);
+		$crawler = self::$client->click($back);
+		self::assertSame(ext::STATUS_ALL, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertCount(10, $crawler->filter('.ba-status--archived'));
+
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = $crawler->filter('input[name="announcement_ids[]"]')->extract(['value']);
+		$values['bulk_action'] = 'archive';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BULK_UNCHANGED', $crawler->filter('.successbox')->text());
+	}
+
+	/**
 	 * Get the board announcements ACP page link to crawl
 	 *
 	 * @param string $action

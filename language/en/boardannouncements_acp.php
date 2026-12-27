@@ -135,9 +135,27 @@ $lang = array_merge($lang, array(
 	'BOARD_ANNOUNCEMENTS_FILTER_EMPTY'		=> 'No announcements match these filters.',
 	'BOARD_ANNOUNCEMENTS_BULK_ACTION'		=> 'Bulk action',
 	'BOARD_ANNOUNCEMENTS_BULK_UPDATED'		=> 'Selected announcements were updated.',
-	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY' => 'Delete permanently',
-	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'	=> 'Mobile width',
-	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED' => 'JavaScript must be enabled for preview and full editor functionality.',
+	'BOARD_ANNOUNCEMENTS_BULK_ARCHIVE'		=> [
+		1 => 'Archived %d announcement.',
+		2 => 'Archived %d announcements.',
+	],
+	'BOARD_ANNOUNCEMENTS_BULK_DELETE'		=> [
+		1 => 'Deleted %d announcement.',
+		2 => 'Deleted %d announcements.',
+	],
+	'BOARD_ANNOUNCEMENTS_BULK_DRAFT'		=> [
+		1 => 'Moved %d announcement to drafts.',
+		2 => 'Moved %d announcements to drafts.',
+	],
+	'BOARD_ANNOUNCEMENTS_BULK_PUBLISH'		=> [
+		1 => 'Published %d announcement.',
+		2 => 'Published %d announcements.',
+	],
+	'BOARD_ANNOUNCEMENTS_BULK_UNCHANGED'		=> 'No announcements were changed.',
+	'BOARD_ANNOUNCEMENTS_BULK_FILTER_RESET'		=> 'No announcements match the previous filters. The list now shows all statuses.',
+	'BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY'	=> 'Delete permanently',
+	'BOARD_ANNOUNCEMENTS_PREVIEW_MOBILE'		=> 'Mobile width',
+	'BOARD_ANNOUNCEMENTS_JAVASCRIPT_REQUIRED'	=> 'JavaScript must be enabled for preview and full editor functionality.',
 
 	'BOARD_ANNOUNCEMENTS_DELETE_SUCCESS'	=> 'The board announcement was deleted',
 	'BOARD_ANNOUNCEMENTS_DELETE_ERROR'		=> 'The board announcement could not be deleted',
