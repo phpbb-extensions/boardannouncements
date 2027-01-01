@@ -37,6 +37,27 @@ class manager_get_announcements_test extends manager_base
 		self::assertEquals($expected, array_column($result, 'announcement_description'));
 	}
 
+	/**
+	 * Verify the full ACP list follows manual order in one query.
+	 */
+	public function test_get_announcements_uses_manual_order_in_one_query()
+	{
+		for ($id = 6; $id <= 17; $id++)
+		{
+			$this->manager->save_announcement([
+				'announcement_description' => 'ANNOUNCEMENT ' . $id,
+				'announcement_text' => 'Sample announcement body',
+				'announcement_locations' => '[]',
+			]);
+		}
+		$this->manager->move_announcement(17, 'up', 16);
+		$query_count = $this->db->sql_num_queries();
+		$rows = $this->manager->get_announcements();
+
+		self::assertSame($query_count + 1, $this->db->sql_num_queries());
+		self::assertSame(array_merge([17], range(1, 16)), array_map('intval', array_column($rows, 'announcement_id')));
+	}
+
 	public function test_get_published_announcements_filters_state_and_member_dismissals_in_one_query()
 	{
 		$query_count = $this->db->sql_num_queries();

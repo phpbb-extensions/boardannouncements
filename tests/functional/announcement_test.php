@@ -17,6 +17,8 @@ use phpbb\boardannouncements\ext;
  */
 class announcement_test extends \phpbb_functional_test_case
 {
+	private const SHARED_ANNOUNCEMENT_DESCRIPTION = 'Test announcement';
+
 	/**
 	 * Define the extensions to be tested
 	 *
@@ -25,6 +27,19 @@ class announcement_test extends \phpbb_functional_test_case
 	protected static function setup_extensions()
 	{
 		return ['phpbb/boardannouncements'];
+	}
+
+	protected function bootstrap()
+	{
+		parent::bootstrap();
+
+		// Installing the extension logs into the ACP, whose dashboard divides statistics by the board's age.
+		$config = new \phpbb\config\db($this->get_db(), $this->get_cache_driver(), CONFIG_TABLE);
+		$start_date = time() - 86400;
+		if ((int) $config['board_startdate'] > $start_date)
+		{
+			$config->set('board_startdate', (string) $start_date);
+		}
 	}
 
 	protected function setUp(): void
@@ -89,6 +104,7 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertSame('color', $crawler->filter('#board_announcements_bgcolor_picker')->attr('type'));
 		self::assertSame('#e8f1fa', $crawler->filter('#board_announcements_bgcolor_picker')->attr('value'));
 		self::assertNull($crawler->filter('#board_announcements_bgcolor')->attr('pattern'));
+		self::assertNull($crawler->filter('#board_announcements_bgcolor')->attr('maxlength'));
 		self::assertCount(1, $crawler->filter('[data-ba-custom-color].is-disabled[aria-disabled="true"]'));
 		self::assertCount(2, $crawler->filter('#board_announcements_bgcolor_picker[disabled], #board_announcements_bgcolor[disabled]'));
 		self::assertSame('', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
@@ -129,7 +145,7 @@ class announcement_test extends \phpbb_functional_test_case
 			'board_announcements_dismiss'		=> true,
 			'board_announcements_locations'		=> [ext::INDEX_ONLY],
 			'board_announcements_bgcolor'		=> 'ff0000',
-			'board_announcements_description'	=> 'Test announcement',
+			'board_announcements_description'	=> self::SHARED_ANNOUNCEMENT_DESCRIPTION,
 			'board_announcements_text'			=> 'This is a board announcement test.',
 		];
 
@@ -174,6 +190,7 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_acp_reshow_action_alignment()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
 		$this->admin_login();
 
@@ -182,22 +199,23 @@ class announcement_test extends \phpbb_functional_test_case
 			$crawler->filter('input[name="announcement_ids[]"]')->count(),
 			$crawler->filter('.ba-show-again-action')->count()
 		);
-		$row = $crawler->filterXPath('//input[@name="announcement_ids[]" and @value="1"]/ancestor::tr');
+		$row_xpath = '//input[@name="announcement_ids[]" and @value="' . $id . '"]/ancestor::tr';
+		$row = $crawler->filterXPath($row_xpath);
 		self::assertCount(1, $row->filter('a.ba-show-again-action'));
 
-		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 0 WHERE announcement_id = 1');
+		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 0 WHERE announcement_id = ' . $id);
 		try
 		{
 			$crawler = self::request('GET', $this->get_acp_page());
-			$row = $crawler->filterXPath('//input[@name="announcement_ids[]" and @value="1"]/ancestor::tr');
+			$row = $crawler->filterXPath($row_xpath);
 			self::assertCount(1, $row->filter('span.ba-show-again-action.is-disabled[aria-disabled="true"]'));
 			self::assertCount(0, $row->filter('a.ba-show-again-action'));
 
 			$this->db->sql_query("UPDATE phpbb_board_announcements
 				SET announcement_dismissable = 1, announcement_enabled = 0, announcement_state = 'draft'
-				WHERE announcement_id = 1");
+				WHERE announcement_id = " . $id);
 			$crawler = self::request('GET', $this->get_acp_page());
-			$row = $crawler->filterXPath('//input[@name="announcement_ids[]" and @value="1"]/ancestor::tr');
+			$row = $crawler->filterXPath($row_xpath);
 			self::assertCount(1, $row->filter('span.ba-show-again-action.is-disabled[aria-disabled="true"]'));
 			self::assertCount(0, $row->filter('a.ba-show-again-action'));
 		}
@@ -205,7 +223,7 @@ class announcement_test extends \phpbb_functional_test_case
 		{
 			$this->db->sql_query("UPDATE phpbb_board_announcements
 				SET announcement_dismissable = 1, announcement_enabled = 1, announcement_state = 'published'
-				WHERE announcement_id = 1");
+				WHERE announcement_id = " . $id);
 		}
 	}
 
@@ -214,9 +232,10 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_view_as_user()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
 		$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
-		self::assertStringContainsString('This is a board announcement test.', $crawler->filter('#phpbb_announcement_1')->text());
+		self::assertStringContainsString('This is a board announcement test.', $crawler->filter('#phpbb_announcement_' . $id)->text());
 	}
 
 	/**
@@ -224,9 +243,10 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_view_off_index()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
 		$crawler = self::request('GET', 'memberlist.php?sid=' . $this->sid);
-		self::assertCount(0, $crawler->filter('#phpbb_announcement_1'));
+		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 	}
 
 	/**
@@ -234,9 +254,10 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_view_as_guest()
 	{
+		$id = $this->get_shared_announcement_id();
 		$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
 		self::assertStringContainsString($this->lang('LOGIN'), $crawler->filter('.navbar')->text());
-		self::assertStringContainsString('This is a board announcement test.', $crawler->filter('#phpbb_announcement_1')->text());
+		self::assertStringContainsString('This is a board announcement test.', $crawler->filter('#phpbb_announcement_' . $id)->text());
 	}
 
 	/**
@@ -244,8 +265,10 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_close_announcement_fail()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
-		$hash = $this->mock_link_hash('close_boardannouncement1');
+		$hash = $this->mock_link_hash('close_boardannouncement' . $id);
+		$close_url = 'index.php/boardannouncements/close/' . $id;
 
 		// Wrong ID
 		$crawler = self::request('POST', 'index.php/boardannouncements/close/0?hash=' . $hash . '&sid=' . $this->sid, [], false);
@@ -253,22 +276,22 @@ class announcement_test extends \phpbb_functional_test_case
 		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
 
 		// Wrong link hash
-		$crawler = self::request('POST', 'index.php/boardannouncements/close/1?hash=wrong&sid=' . $this->sid, [], false);
+		$crawler = self::request('POST', $close_url . '?hash=wrong&sid=' . $this->sid, [], false);
 		self::assert_response_status_code(403);
 		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
 
 		// Missing link hash
-		$crawler = self::request('POST', 'index.php/boardannouncements/close/1?sid=' . $this->sid, [], false);
+		$crawler = self::request('POST', $close_url . '?sid=' . $this->sid, [], false);
 		self::assert_response_status_code(403);
 		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
 
 		// Hash bound to a different announcement
-		$crawler = self::request('POST', 'index.php/boardannouncements/close/2?hash=' . $hash . '&sid=' . $this->sid, [], false);
+		$crawler = self::request('POST', $close_url . '?hash=' . $this->mock_link_hash('close_boardannouncement0') . '&sid=' . $this->sid, [], false);
 		self::assert_response_status_code(403);
 		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
 
 		// GET requests cannot mutate dismissal state
-		self::request('GET', 'index.php/boardannouncements/close/1?hash=' . $hash . '&sid=' . $this->sid, [], false);
+		self::request('GET', $close_url . '?hash=' . $hash . '&sid=' . $this->sid, [], false);
 		self::assert_response_status_code(405);
 	}
 
@@ -277,10 +300,11 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_close_announcement()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
 
 		$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
-		$form = $crawler->filter('#phpbb_announcement_1 .phpbb-announcement__dismiss-form')->form();
+		$form = $crawler->filter('#phpbb_announcement_' . $id . ' .phpbb-announcement__dismiss-form')->form();
 		self::assertSame('POST', $form->getMethod());
 
 		self::$client->followRedirects(false);
@@ -292,10 +316,11 @@ class announcement_test extends \phpbb_functional_test_case
 		);
 		self::$client->followRedirects(true);
 
+		$cookie_suffix = '_ba_' . $id;
 		$dismissal_cookie = null;
 		foreach (self::$cookieJar->all() as $cookie)
 		{
-			if (substr($cookie->getName(), -5) === '_ba_1')
+			if (substr($cookie->getName(), -strlen($cookie_suffix)) === $cookie_suffix)
 			{
 				$dismissal_cookie = $cookie;
 				break;
@@ -306,7 +331,7 @@ class announcement_test extends \phpbb_functional_test_case
 		$this->get_db();
 		$result = $this->db->sql_query('SELECT COUNT(*) AS total
 			FROM phpbb_board_announcements_track
-			WHERE announcement_id = 1
+			WHERE announcement_id = ' . $id . '
 				AND user_id = 2');
 		self::assertSame(1, (int) $this->db->sql_fetchfield('total'));
 		$this->db->sql_freeresult($result);
@@ -314,11 +339,11 @@ class announcement_test extends \phpbb_functional_test_case
 		try
 		{
 			$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
-			self::assertCount(0, $crawler->filter('#phpbb_announcement_1'));
+			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 
 			$this->logout();
 			$crawler = self::request('GET', 'index.php');
-			self::assertCount(0, $crawler->filter('#phpbb_announcement_1'));
+			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 
 			$this->create_user('dismissal_member');
 			$this->login('dismissal_member');
@@ -326,30 +351,31 @@ class announcement_test extends \phpbb_functional_test_case
 				$dismissal_cookie->getName(), $dismissal_cookie->getPath(), $dismissal_cookie->getDomain()
 			));
 			$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
-			self::assertCount(1, $crawler->filter('#phpbb_announcement_1'));
+			self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $id));
 		}
 		finally
 		{
-			$this->db->sql_query('DELETE FROM phpbb_board_announcements_track WHERE announcement_id = 1 AND user_id = 2');
+			$this->db->sql_query('DELETE FROM phpbb_board_announcements_track WHERE announcement_id = ' . $id . ' AND user_id = 2');
 		}
 
-		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 0 WHERE announcement_id = 1');
+		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 0 WHERE announcement_id = ' . $id);
 		try
 		{
 			$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
-			self::assertCount(1, $crawler->filter('#phpbb_announcement_1'));
-			self::assertCount(0, $crawler->filter('#phpbb_announcement_1 .phpbb-announcement__dismiss-form'));
+			self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $id));
+			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id . ' .phpbb-announcement__dismiss-form'));
 		}
 		finally
 		{
-			$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 1 WHERE announcement_id = 1');
+			$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_dismissable = 1 WHERE announcement_id = ' . $id);
 		}
 	}
 
 	public function test_close_announcement_with_empty_redirect_as_guest()
 	{
+		$id = $this->get_shared_announcement_id();
 		$crawler = self::request('GET', 'index.php?ba_redirect_test=1');
-		$form = $crawler->filter('#phpbb_announcement_1 .phpbb-announcement__dismiss-form')->form();
+		$form = $crawler->filter('#phpbb_announcement_' . $id . ' .phpbb-announcement__dismiss-form')->form();
 
 		self::$client->followRedirects(false);
 		self::$client->request('POST', $form->getUri(), ['redirect' => '']);
@@ -361,7 +387,7 @@ class announcement_test extends \phpbb_functional_test_case
 
 		$crawler = self::$client->followRedirect();
 		self::assert_response_html();
-		self::assertCount(0, $crawler->filter('#phpbb_announcement_1'));
+		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 	}
 
 	/**
@@ -369,13 +395,14 @@ class announcement_test extends \phpbb_functional_test_case
 	 */
 	public function test_acp_editing()
 	{
+		$id = $this->get_shared_announcement_id();
 		$this->login();
 		$this->admin_login();
 		$this->get_db();
-		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_flags = 0 WHERE announcement_id = 1');
+		$this->db->sql_query('UPDATE phpbb_board_announcements SET announcement_flags = 0 WHERE announcement_id = ' . $id);
 
 		// Test editing announcement and preview works
-		$crawler = self::request('GET', $this->get_acp_page('add', 1));
+		$crawler = self::request('GET', $this->get_acp_page('add', $id));
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_PREVIEW', $crawler->text());
 		$this->assertStringContainsString('This is a board announcement test.', $crawler->text());
 		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="custom"]:selected'));
@@ -395,12 +422,12 @@ class announcement_test extends \phpbb_functional_test_case
 		// Save preserves disabled parser options.
 		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
 		self::submit($form);
-		$result = $this->db->sql_query('SELECT announcement_flags FROM phpbb_board_announcements WHERE announcement_id = 1');
+		$result = $this->db->sql_query('SELECT announcement_flags FROM phpbb_board_announcements WHERE announcement_id = ' . $id);
 		self::assertSame(0, (int) $this->db->sql_fetchfield('announcement_flags'));
 		$this->db->sql_freeresult($result);
 
 		// Test deleting the announcement works
-		$crawler = self::request('GET', $this->get_acp_page('delete', 1));
+		$crawler = self::request('GET', $this->get_acp_page('delete', $id));
 		$this->assertContainsLang('CONFIRM_OPERATION', $crawler->text());
 		$form_data = ['confirm' => $this->lang('YES')];
 		$form = $crawler->selectButton($this->lang('YES'))->form();
@@ -409,7 +436,7 @@ class announcement_test extends \phpbb_functional_test_case
 
 		// Confirm the log entry has been added correctly
 		$crawler = self::request('GET', 'adm/index.php?i=acp_logs&mode=admin&sid=' . $this->sid);
-		self::assertStringContainsString(strip_tags($this->lang('BOARD_ANNOUNCEMENTS_DELETED_LOG', 'Test announcement')), $crawler->text());
+		self::assertStringContainsString(strip_tags($this->lang('BOARD_ANNOUNCEMENTS_DELETED_LOG', self::SHARED_ANNOUNCEMENT_DESCRIPTION)), $crawler->text());
 
 		// Confirm ACP page shows no more announcements
 		$crawler = self::request('GET', $this->get_acp_page());
@@ -658,7 +685,7 @@ class announcement_test extends \phpbb_functional_test_case
 		self::assertCount(1, $crawler->filter('#board_announcements_tone option[value="custom"]:selected'));
 		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
 		$form->setValues(['board_announcements_tone' => ext::TONE_THEME]);
-		$crawler = self::submit($form);
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => '#329a62']);
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_UPDATED', $crawler->text());
 
 		$crawler = self::request('GET', $this->get_acp_page('add', $id));
@@ -669,6 +696,11 @@ class announcement_test extends \phpbb_functional_test_case
 		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
 		$crawler = self::submit($form, ['board_announcements_bgcolor' => 'xyzxyz']);
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID', $crawler->text());
+
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$crawler = self::submit($form, ['board_announcements_bgcolor' => '#11223344']);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BGCOLOR_INVALID', $crawler->text());
+		self::assertSame('11223344', $crawler->filter('#board_announcements_bgcolor')->attr('value'));
 
 		$crawler = self::request('GET', 'index.php');
 		$announcement = $crawler->filter('#phpbb_announcement_' . $id . '.phpbb-announcement--theme.panel');
@@ -690,6 +722,101 @@ class announcement_test extends \phpbb_functional_test_case
 	}
 
 	/**
+	 * Verify move redirects and bulk action return links across paginated results.
+	 */
+	public function test_acp_pagination_preserves_action_context()
+	{
+		$this->login();
+		$this->admin_login();
+
+		$query = 'Pagination & "bulk" fixture';
+		for ($index = 1; $index <= 11; $index++)
+		{
+			$this->create_announcement([
+				'board_announcements_description' => $query . ' ' . $index,
+				'board_announcements_state' => ext::STATUS_DRAFT,
+			]);
+		}
+
+		$crawler = self::request('GET', $this->get_acp_page() . '&start=10');
+		$row = $crawler->filter('.ba-table tbody tr')->first();
+		$id = $row->filter('input[name="announcement_ids[]"]')->attr('value');
+		$crawler = self::$client->click($row->filter('a[href*="dir=up"]')->link());
+		self::assertSame('1', $crawler->filter('[aria-current="page"]')->text());
+		$row = $crawler->filter('.ba-table tbody tr')->last();
+		self::assertSame($id, $row->filter('input[name="announcement_ids[]"]')->attr('value'));
+		$crawler = self::$client->click($row->filter('a[href*="dir=down"]')->link());
+		parse_str(parse_url(self::$client->getRequest()->getUri(), PHP_URL_QUERY), $move_params);
+		self::assertArrayNotHasKey('action', $move_params);
+		self::assertSame('10', $move_params['start']);
+		$crawler = self::$client->reload();
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+		self::assertSame($id, $crawler->filter('.ba-table tbody tr')->first()->filter('input[name="announcement_ids[]"]')->attr('value'));
+
+		$crawler = self::request('GET', $this->get_acp_page() . '&status=draft&start=10&q=' . rawurlencode($query));
+		self::assertSame($this->lang('MARK_ALL'), $crawler->filter('[data-ba-select-all]')->attr('title'));
+		self::assertCount(1, $crawler->filter('.ba-announcement-name'));
+
+		$crawler = self::$client->click($crawler->filter('.ba-announcement-name')->link());
+		$crawler = self::$client->click($crawler->selectLink($this->lang('CANCEL'))->link());
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+
+		$crawler = self::$client->click($crawler->filter('.ba-announcement-name')->link());
+		$form = $crawler->selectButton($this->lang('SUBMIT'))->form();
+		$description = $query . ' edited';
+		$crawler = self::submit($form, ['board_announcements_description' => $description]);
+		$crawler = self::$client->click($crawler->filter('.successbox a')->link());
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame('2', $crawler->filter('[aria-current="page"]')->text());
+		self::assertSame($description, $crawler->filter('.ba-announcement-name')->text());
+
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = [$crawler->filter('input[name="announcement_ids[]"]')->attr('value')];
+		$values['bulk_action'] = 'delete';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$crawler = self::submit($crawler->selectButton($this->lang('YES'))->form());
+		self::assertStringContainsString('Deleted 1 announcement.', $crawler->filter('.successbox')->text());
+		$back = $crawler->filter('.successbox a')->link();
+		parse_str(parse_url($back->getUri(), PHP_URL_QUERY), $return_params);
+		self::assertSame($query, $return_params['q']);
+		self::assertSame(ext::STATUS_DRAFT, $return_params['status']);
+		self::assertSame('10', $return_params['start']);
+		$crawler = self::$client->click($back);
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertSame(ext::STATUS_DRAFT, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertCount(10, $crawler->filter('.ba-announcement-name'));
+
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = $crawler->filter('input[name="announcement_ids[]"]')->extract(['value']);
+		$values['bulk_action'] = 'archive';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$success = $crawler->filter('.successbox');
+		self::assertStringContainsString('Archived 10 announcements.', $success->text());
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BULK_FILTER_RESET', $success->text());
+		$back = $success->filter('a')->link();
+		parse_str(parse_url($back->getUri(), PHP_URL_QUERY), $return_params);
+		self::assertSame($query, $return_params['q']);
+		self::assertArrayNotHasKey('status', $return_params);
+		self::assertArrayNotHasKey('start', $return_params);
+		$crawler = self::$client->click($back);
+		self::assertSame(ext::STATUS_ALL, $crawler->filter('#board_announcement_filters option[selected]')->attr('value'));
+		self::assertSame($query, $crawler->filter('#board_announcement_filters input[name="q"]')->attr('value'));
+		self::assertCount(10, $crawler->filter('.ba-status--archived'));
+
+		$form = $crawler->filter('form.ba-list-card')->form();
+		$values = $form->getPhpValues();
+		$values['announcement_ids'] = $crawler->filter('input[name="announcement_ids[]"]')->extract(['value']);
+		$values['bulk_action'] = 'archive';
+		$crawler = self::$client->request('POST', $form->getUri(), $values);
+		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_BULK_UNCHANGED', $crawler->filter('.successbox')->text());
+	}
+
+	/**
 	 * Get the board announcements ACP page link to crawl
 	 *
 	 * @param string $action
@@ -705,12 +832,10 @@ class announcement_test extends \phpbb_functional_test_case
 	 * Create an announcement
 	 *
 	 * @param array $data
-	 * @return int count of announcements created
+	 * @return int Saved announcement ID
 	 */
-	protected function create_announcement($data)
+	protected function create_announcement($data): int
 	{
-		static $counter = 0;
-
 		// Load Add page
 		$crawler = self::request('GET', $this->get_acp_page('add'));
 
@@ -748,10 +873,38 @@ class announcement_test extends \phpbb_functional_test_case
 			$post['board_announcements_bgcolor'] = $bgcolor;
 		}
 		$post['submit'] = $this->lang('SUBMIT');
+		$existing_ids = $this->get_announcement_ids();
 		$crawler = self::request('POST', $this->get_acp_page('add'), $post);
 		$this->assertContainsLang('BOARD_ANNOUNCEMENTS_UPDATED', $crawler->text());
 
-		return ++$counter;
+		$new_ids = array_diff($this->get_announcement_ids(), $existing_ids);
+		self::assertCount(1, $new_ids, 'Saving through the ACP should create one announcement.');
+
+		return reset($new_ids);
+	}
+
+	private function get_shared_announcement_id(): int
+	{
+		$ids = $this->get_announcement_ids(self::SHARED_ANNOUNCEMENT_DESCRIPTION);
+		self::assertCount(1, $ids, 'Expected the announcement created by test_set_acp_settings.');
+
+		return $ids[0];
+	}
+
+	private function get_announcement_ids(?string $description = null): array
+	{
+		$db = $this->get_db();
+		$sql = 'SELECT announcement_id FROM phpbb_board_announcements';
+		if ($description !== null)
+		{
+			$sql .= " WHERE announcement_description = '" . $db->sql_escape($description) . "'";
+		}
+
+		$result = $db->sql_query($sql);
+		$rows = $db->sql_fetchrowset($result);
+		$db->sql_freeresult($result);
+
+		return array_map('intval', array_column($rows, 'announcement_id'));
 	}
 
 	/**

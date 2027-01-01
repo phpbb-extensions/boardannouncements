@@ -54,7 +54,7 @@
 			<table class="ba-table board-announcements-list not-responsive">
 				<thead>
 					<tr>
-						<th class="ba-select-cell"><label><input type="checkbox" data-ba-select-all><span class="sr-only">{{ lang('MARK_ALL') }}</span></label></th>
+						<th class="ba-select-cell"><label><input type="checkbox" data-ba-select-all title="{{ lang('MARK_ALL')|e('html_attr') }}"><span class="sr-only">{{ lang('MARK_ALL') }}</span></label></th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_TH_DESCRIPTION') }}</th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_STATUS') }}</th>
 						<th>{{ lang('BOARD_ANNOUNCEMENTS_TH_SHOW_TO') }}</th>
@@ -110,9 +110,29 @@
 				<option value="delete">{{ lang('BOARD_ANNOUNCEMENTS_DELETE_PERMANENTLY') }}</option>
 			</select>
 			<input type="hidden" name="action" value="bulk">
+			<input type="hidden" name="status" value="{{ S_STATUS_FILTER }}">
+			<input type="hidden" name="q" value="{{ S_SEARCH_QUERY }}">
+			<input type="hidden" name="start" value="{{ S_LIST_START }}">
 			<button type="submit" class="ba-button ba-button-secondary">{{ lang('SUBMIT') }}</button>
 			{{ S_FORM_TOKEN }}
 		</div>
+
+		{% if pagination %}
+		<nav class="ba-table-pagination" aria-label="{{ lang('BOARD_ANNOUNCEMENTS_SETTINGS') }}">
+			<a href="#" onclick="jumpto(); return false;" title="{{ lang('JUMP_TO_PAGE_CLICK') }}">{{ PAGE_NUMBER }}</a>
+			<div class="ba-page-links">
+				{% for page in pagination %}
+					{% if page.S_IS_CURRENT %}
+						<span class="ba-button ba-button-primary" aria-current="page">{{ page.PAGE_NUMBER }}</span>
+					{% elseif page.S_IS_ELLIPSIS %}
+						<span class="ba-page-ellipsis">{{ lang('ELLIPSIS') }}</span>
+					{% else %}
+						<a class="ba-button ba-button-secondary" href="{{ page.PAGE_URL }}"{% if not (page.S_IS_PREV or page.S_IS_NEXT) %} aria-label="{{ lang('PAGE_TITLE_NUMBER', page.PAGE_NUMBER) }}"{% endif %}>{{ page.S_IS_PREV ? lang('PREVIOUS') : (page.S_IS_NEXT ? lang('NEXT') : page.PAGE_NUMBER) }}</a>
+					{% endif %}
+				{% endfor %}
+			</div>
+		</nav>
+		{% endif %}
 	</form>
 </div>
 

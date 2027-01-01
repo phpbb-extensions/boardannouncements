@@ -114,6 +114,25 @@ class manager
 	}
 
 	/**
+	 * Set the lifecycle state and record who changed it when the status differs.
+	 *
+	 * @param int $id Announcement identifier
+	 * @param string $state Target lifecycle state
+	 * @param int $user_id User making the change
+	 * @return bool Whether the stored state or enabled flag changed
+	 * @throws \OutOfBoundsException When the announcement identifier is invalid
+	 */
+	public function update_announcement_status(int $id, string $state, int $user_id): bool
+	{
+		return (bool) $this->nestedset->update_item($id, [
+			'announcement_state' => $state,
+			'announcement_enabled' => $state === ext::STATUS_PUBLISHED,
+			'announcement_updated_at' => time(),
+			'announcement_updated_by' => $user_id,
+		], true);
+	}
+
+	/**
 	 * Delete an announcement from the database
 	 *
 	 * @param int $id An announcement identifier

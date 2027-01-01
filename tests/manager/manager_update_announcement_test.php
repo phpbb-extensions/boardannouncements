@@ -10,6 +10,8 @@
 
 namespace phpbb\boardannouncements\tests\manager;
 
+use phpbb\boardannouncements\ext;
+
 class manager_update_announcement_test extends manager_base
 {
 	/**
@@ -70,5 +72,30 @@ class manager_update_announcement_test extends manager_base
 		$this->expectException(\OutOfBoundsException::class);
 		$this->expectExceptionMessage('BOARD_ANNOUNCEMENTS_INVALID_ITEM');
 		$this->manager->update_announcement(0, []);
+	}
+
+	/**
+	 * Verify status updates skip no-ops and preserve their audit metadata.
+	 */
+	public function test_update_announcement_status()
+	{
+		self::assertTrue($this->manager->update_announcement_status(1, ext::STATUS_ARCHIVED, 2));
+		self::assertTrue($this->manager->update_announcement_status(1, ext::STATUS_DRAFT, 2));
+		$draft = $this->manager->get_announcement(1);
+		self::assertSame(ext::STATUS_DRAFT, $draft['announcement_state']);
+		self::assertSame(0, (int) $draft['announcement_enabled']);
+		self::assertSame(2, (int) $draft['announcement_updated_by']);
+		self::assertGreaterThan(0, (int) $draft['announcement_updated_at']);
+
+		self::assertFalse($this->manager->update_announcement_status(1, ext::STATUS_DRAFT, 3));
+		self::assertSame($draft, $this->manager->get_announcement(1));
+		self::assertFalse($this->manager->update_announcement_status(99, ext::STATUS_DRAFT, 3));
+
+		$this->manager->update_announcement(1, ['announcement_state' => ext::STATUS_PUBLISHED]);
+		self::assertTrue($this->manager->update_announcement_status(1, ext::STATUS_PUBLISHED, 3));
+		$published = $this->manager->get_announcement(1);
+		self::assertSame(ext::STATUS_PUBLISHED, $published['announcement_state']);
+		self::assertSame(1, (int) $published['announcement_enabled']);
+		self::assertSame(3, (int) $published['announcement_updated_by']);
 	}
 }
