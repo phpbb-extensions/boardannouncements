@@ -134,11 +134,12 @@ class nestedset extends \phpbb\tree\nestedset
 	 * Update a nested item
 	 *
 	 * @param int   $item_id   The item identifier
-	 * @param array $item_data SQL array of data to update
+	 * @param array $item_data SQL array of data to update, including state and enabled fields when required
+	 * @param bool  $require_status_change Update only if the supplied state or enabled flag differs
 	 * @return mixed Number of the affected rows updated, or false
 	 * @throws \OutOfBoundsException
 	 */
-	public function update_item($item_id, array $item_data)
+	public function update_item($item_id, array $item_data, bool $require_status_change = false)
 	{
 		if (!$item_id || empty($item_data))
 		{
@@ -148,6 +149,11 @@ class nestedset extends \phpbb\tree\nestedset
 		$sql = 'UPDATE ' . $this->table_name . '
 			SET ' . $this->db->sql_build_array('UPDATE', $item_data) . '
 			WHERE ' . $this->column_item_id . ' = ' . (int) $item_id;
+		if ($require_status_change)
+		{
+			$sql .= " AND (announcement_state <> '" . $this->db->sql_escape($item_data['announcement_state']) . "'
+				OR announcement_enabled <> " . (int) $item_data['announcement_enabled'] . ')';
+		}
 		$this->db->sql_query($sql);
 
 		return $this->db->sql_affectedrows();
