@@ -947,11 +947,11 @@ class acp_controller
 	/**
 	 * Print success message.
 	 *
-	 * @param	string	$msg	Message lang key
+	 * @param string      $msg        Message lang key
 	 * @param string|null $return_url ACP list URL for the back link
 	 * @return void
 	 */
-	protected function success($msg, ?string $return_url = null)
+	protected function success($msg, $return_url = null)
 	{
 		trigger_error($this->language->lang($msg) . adm_back_link($return_url ?? $this->u_action));
 	}
