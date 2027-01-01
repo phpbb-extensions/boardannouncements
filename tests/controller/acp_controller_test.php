@@ -31,6 +31,9 @@ class acp_controller_test extends \phpbb_test_case
 	/** @var bool Whether the ACP move test captures redirects */
 	public static $capture_redirect = false;
 
+	/** @var bool Whether adm_back_link() returns the URL for assertions */
+	public static $show_back_link_url = false;
+
 	/** @var \PHPUnit\Framework\MockObject\MockObject|\phpbb\boardannouncements\manager\manager */
 	protected $manager;
 
@@ -83,6 +86,7 @@ class acp_controller_test extends \phpbb_test_case
 		self::$valid_form = false;
 		self::$forum_options = [];
 		self::$redirect_url = null;
+		self::$show_back_link_url = false;
 
 		global $cache, $phpbb_container, $phpbb_dispatcher, $user, $phpbb_root_path, $phpEx;
 
@@ -1493,6 +1497,54 @@ class acp_controller_test extends \phpbb_test_case
 		];
 	}
 
+	/**
+	 * @dataProvider bulk_archive_filtered_list_data
+	 */
+	public function test_bulk_archive_returns_to_filtered_list($updated, $expected_url_suffix)
+	{
+		self::$valid_form = true;
+		self::$show_back_link_url = true;
+		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) {
+			return [
+				'action' => 'bulk',
+				'announcement_ids' => [3],
+				'bulk_action' => 'archive',
+				'status' => ext::STATUS_DRAFT,
+				'q' => 'release notes',
+				'start' => 25,
+			][$name] ?? $default;
+		});
+		$this->manager->expects(self::once())->method('update_announcement_status')
+			->with(3, ext::STATUS_ARCHIVED, 2)
+			->willReturn($updated);
+
+		$this->language->add_lang('boardannouncements_acp', 'phpbb/boardannouncements');
+		if ($updated)
+		{
+			$this->manager->expects(self::once())->method('get_announcements')->willReturn([
+				['announcement_id' => 3, 'announcement_state' => ext::STATUS_ARCHIVED, 'announcement_title' => 'Release notes'],
+			]);
+			$message = $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_ARCHIVE', 1)
+				. ' ' . $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_FILTER_RESET');
+		}
+		else
+		{
+			$this->manager->expects(self::never())->method('get_announcements');
+			$message = $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_UNCHANGED');
+		}
+		$this->setExpectedTriggerError(E_USER_NOTICE, $message . ' [' . $this->u_action . $expected_url_suffix . ']');
+
+		$this->get_controller()->mode_manage();
+	}
+
+	public function bulk_archive_filtered_list_data()
+	{
+		return [
+			'no changes preserve filters and offset' => [false, '&amp;status=draft&amp;q=release%20notes&amp;start=25'],
+			'last draft archived resets status and offset' => [true, '&amp;q=release%20notes'],
+		];
+	}
+
 	public function test_bulk_delete_logs_only_successful_deletions()
 	{
 		self::$valid_form = true;
@@ -1881,8 +1933,12 @@ function confirm_box()
  * Mock adm_back_link()
  * Note: use the same namespace as the acp_controller
  */
-function adm_back_link()
+function adm_back_link($url)
 {
+	if (acp_controller_test::$show_back_link_url)
+	{
+		return ' [' . $url . ']';
+	}
 }
 
 /**
