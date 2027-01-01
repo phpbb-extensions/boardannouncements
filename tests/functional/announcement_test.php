@@ -34,11 +34,17 @@ class announcement_test extends \phpbb_functional_test_case
 		parent::bootstrap();
 
 		// Installing the extension logs into the ACP, whose dashboard divides statistics by the board's age.
-		$config = new \phpbb\config\db($this->get_db(), $this->get_cache_driver(), CONFIG_TABLE);
+		$db = $this->get_db();
+		$result = $db->sql_query('SELECT config_value
+			FROM ' . CONFIG_TABLE . "
+			WHERE config_name = 'board_startdate'");
+		$board_startdate = (int) $db->sql_fetchfield('config_value');
+		$db->sql_freeresult($result);
+
 		$start_date = time() - 86400;
-		if ((int) $config['board_startdate'] > $start_date)
+		if ($board_startdate > $start_date)
 		{
-			$config->set('board_startdate', (string) $start_date);
+			$this->set_config_value('board_startdate', $start_date);
 		}
 	}
 
@@ -341,7 +347,7 @@ class announcement_test extends \phpbb_functional_test_case
 			$crawler = self::request('GET', 'index.php?sid=' . $this->sid);
 			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 
-			$this->logout();
+			$this->logout_via_http();
 			$crawler = self::request('GET', 'index.php');
 			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $id));
 
@@ -582,27 +588,32 @@ class announcement_test extends \phpbb_functional_test_case
 
 		self::$client->restart();
 		self::$client->setServerParameter('HTTP_USER_AGENT', 'Googlebot/2.1 (+http://www.google.com/bot.html)');
-		$crawler = self::request('GET', 'index.php');
-		self::$client->setServerParameters([]);
-
-		$everyone_announcement = $crawler->filter('#phpbb_announcement_' . $everyone_id);
-		self::assertCount(1, $everyone_announcement);
-		self::assertCount(0, $everyone_announcement->filter('.phpbb-announcement__dismiss-form'));
-		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $members_id));
-		self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $guests_id));
-		self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $bots_id));
-
-		$hash = $this->mock_link_hash('close_boardannouncement' . $everyone_id, 'Google [Bot]');
-		$crawler = self::request('POST', 'app.php/boardannouncements/close/' . $everyone_id . '?hash=' . $hash, [], false);
-		self::assert_response_status_code(403);
-		$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
-		$dismissal_cookie_suffix = '_ba_' . $everyone_id;
-		foreach (self::$cookieJar->all() as $cookie)
+		try
 		{
-			self::assertNotSame($dismissal_cookie_suffix, substr($cookie->getName(), -strlen($dismissal_cookie_suffix)));
-		}
+			$crawler = self::request('GET', 'index.php');
 
-		self::$client->restart();
+			$everyone_announcement = $crawler->filter('#phpbb_announcement_' . $everyone_id);
+			self::assertCount(1, $everyone_announcement);
+			self::assertCount(0, $everyone_announcement->filter('.phpbb-announcement__dismiss-form'));
+			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $members_id));
+			self::assertCount(0, $crawler->filter('#phpbb_announcement_' . $guests_id));
+			self::assertCount(1, $crawler->filter('#phpbb_announcement_' . $bots_id));
+
+			$hash = $this->mock_link_hash('close_boardannouncement' . $everyone_id, 'Google [Bot]');
+			$crawler = self::request('POST', 'index.php/boardannouncements/close/' . $everyone_id . '?hash=' . $hash, [], false);
+			self::assert_response_status_code(403);
+			$this->assertContainsLang('NO_AUTH_OPERATION', $crawler->text());
+			$dismissal_cookie_suffix = '_ba_' . $everyone_id;
+			foreach (self::$cookieJar->all() as $cookie)
+			{
+				self::assertNotSame($dismissal_cookie_suffix, substr($cookie->getName(), -strlen($dismissal_cookie_suffix)));
+			}
+		}
+		finally
+		{
+			self::$client->setServerParameters([]);
+			self::$client->restart();
+		}
 	}
 
 	/**

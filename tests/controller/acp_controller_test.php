@@ -404,7 +404,7 @@ class acp_controller_test extends \phpbb_test_case
 	 *
 	 * @return array
 	 */
-	public function pagination_data()
+	public static function pagination_data()
 	{
 		return [
 			'last page after list shrinks' => [ext::STATUS_ALL, '', 30, [21, 22, 23], 3],
@@ -1489,7 +1489,6 @@ class acp_controller_test extends \phpbb_test_case
 		self::$valid_form = true;
 		$controller = $this->get_controller();
 		$this->language->add_lang('boardannouncements_acp', 'phpbb/boardannouncements');
-		$this->setExpectedTriggerError(E_USER_NOTICE, $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_' . strtoupper($action), 1));
 		$this->request->method('variable')->willReturnCallback(static function ($name, $default = null) use ($action) {
 			return [
 				'action' => 'bulk',
@@ -1497,10 +1496,14 @@ class acp_controller_test extends \phpbb_test_case
 				'bulk_action' => $action,
 			][$name] ?? $default;
 		});
+		$invocation = 0;
 		$this->manager->expects(self::exactly(2))->method('update_announcement_status')
-			->withConsecutive([3, $expected_state, 2], [5, $expected_state, 2])
-			->willReturnOnConsecutiveCalls(true, false);
+			->willReturnCallback(static function ($id, $state, $user_id) use (&$invocation, $expected_state) {
+				self::assertSame([[3, 5][$invocation], $expected_state, 2], [$id, $state, $user_id]);
+				return $invocation++ === 0;
+			});
 
+		$this->setExpectedTriggerError(E_USER_NOTICE, $this->language->lang('BOARD_ANNOUNCEMENTS_BULK_' . strtoupper($action), 1));
 		$controller->mode_manage();
 	}
 
@@ -1553,7 +1556,7 @@ class acp_controller_test extends \phpbb_test_case
 		$this->get_controller()->mode_manage();
 	}
 
-	public function bulk_archive_filtered_list_data()
+	public static function bulk_archive_filtered_list_data()
 	{
 		return [
 			'no changes preserve filters and offset' => [false, '&amp;status=draft&amp;q=release%20notes&amp;start=25'],
